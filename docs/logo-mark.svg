@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Okur">
+<title>Okur</title>
+<style>@media (prefers-color-scheme: dark) { .z { fill: #81d7c6 } .o { fill: #0d2926 } .a { fill: #e7a64a } }</style>
+<rect class="z" width="64" height="64" rx="16" fill="#11685e"/>
+<path class="a" d="M28.5 0H35.5V36.5L32 33.2L28.5 36.5Z" fill="#f2c46d"/>
+<path class="o" fill="#ffffff" fill-rule="evenodd" transform="rotate(-8 32 35)" d="M15.5 35a16.5 18.5 0 1 0 33 0a16.5 18.5 0 1 0-33 0ZM22.4 35a9.6 13.6 0 1 0 19.2 0a9.6 13.6 0 1 0-19.2 0Z"/>
+</svg>

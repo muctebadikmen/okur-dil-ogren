@@ -1,0 +1,70 @@
+/* Sohbet ve rol oyunu (Kâğıt): kurulum, kâğıt üstünde mesajlar, sakin düzeltme notu, yapışkan yazma alanı, bitiş özeti. Belirteçler temel.css'ten. */
+.sohbet-ipucu { margin: var(--b2) 0 0; font-size: var(--y-kucuk); line-height: var(--l-kucuk); color: var(--yazi-2); }
+.sohbet-neden { font-size: var(--y-kucuk); color: var(--yazi-2); }
+
+/* kurulum */
+.sohbet-kurulum, .sohbet-suren { max-width: var(--sutun); }
+.sohbet-suren { margin-bottom: var(--b6); }
+.sohbet-bolum { margin: 0 0 var(--b6); }
+.sohbet-bolum h2 { font-family: var(--serif); font-size: var(--y-bolum); line-height: var(--l-bolum); font-weight: 500; margin: 0 0 var(--b3); }
+.sohbet-bolum textarea { margin-top: var(--b1); }
+.sohbet-kurulum .dugme-satir { margin-top: var(--b5); }
+.sohbet-kurulum .segment { max-width: 100%; }
+.sohbet-kurulum .alan { margin: var(--b3) 0 0; }
+.sohbet-kurulum .alan .soluk { display: block; margin-bottom: var(--b1); }
+
+.sohbet-ayrinti { max-width: var(--sayfa); margin: calc(var(--b3) * -1) 0 var(--b5); font-size: var(--y-kucuk); color: var(--yazi-2); }
+.sohbet-ayrinti summary { cursor: pointer; }
+.sohbet-ayrinti p { margin: var(--b2) 0 0; }
+
+/* yazışma: kâğıt üstünde; kişi serif ve yüzeyde, sen sans ve vurgu yıkamasında */
+.sohbet-akis { display: flex; flex-direction: column; gap: var(--b5); max-width: var(--sayfa); margin: 0 0 var(--b4); min-width: 0; }
+.sohbet-mesaj { display: flex; flex-direction: column; gap: var(--b2); max-width: 90%; min-width: 0; }
+.sohbet-mesaj.kisi { align-self: flex-start; }
+.sohbet-mesaj.ben { align-self: flex-end; align-items: flex-end; }
+.sohbet-metin { margin: 0; padding: var(--b3) var(--b4); border-radius: var(--r-kart); overflow-wrap: anywhere; white-space: pre-wrap; }
+.sohbet-mesaj.kisi .sohbet-metin { font-family: var(--serif); font-size: var(--y-alt); line-height: 1.6; background: var(--yuzey); border: 1px solid var(--cizgi); color: var(--okuma-yazi); border-top-left-radius: var(--r-kucuk); box-shadow: var(--golge-1); }
+.sohbet-mesaj.ben .sohbet-metin { font-family: var(--sans); font-size: var(--y-govde); line-height: var(--l-govde); background: var(--vurgu-zemin); color: var(--yazi); border-top-right-radius: var(--r-kucuk); }
+.sohbet-kt { cursor: pointer; border-radius: 3px; text-decoration: underline dotted; text-decoration-color: var(--kenar); text-underline-offset: 4px; transition: background var(--sure-kelime); }
+@media (hover: hover) { .sohbet-kt:hover { background: var(--vurgu-zemin); } }
+.sohbet-kt:focus-visible { outline: 2px solid var(--odak); outline-offset: 2px; }
+
+/* düzeltme önerisi: kendi mesajının altında, kutusuz, ince sol çizgili sessiz not */
+.sohbet-duzelt:empty, .sohbet-ceviri:empty { display: none; }
+.sohbet-duzeltme { display: flex; gap: var(--b2); margin: 0; padding: 0 0 0 var(--b3); border-left: 2px solid var(--cizgi-guclu); font-size: var(--y-kucuk); line-height: var(--l-kucuk); color: var(--yazi); overflow-wrap: anywhere; text-align: left; max-width: 100%; }
+.sohbet-duzeltme-ikon { flex: none; color: var(--yazi-2); }
+.sohbet-duzeltme-ikon .ikon { width: 16px; height: 16px; vertical-align: -3px; }
+.sohbet-duzeltme-metin { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sohbet-duzeltme-metin b { font-weight: 600; }
+.sohbet-duzeltme.bekliyor { color: var(--yazi-2); border-left-color: var(--cizgi); }
+.sohbet-ceviri-satir { margin: 0; padding: var(--b2) var(--b3); border-left: 2px solid var(--vurgu); font-size: var(--y-kucuk); line-height: var(--l-kucuk); color: var(--yazi); }
+
+/* durum ve yazma alanı: ekranın altında sabit (telefonda alt sekmenin üstünde) */
+.sohbet-durum { max-width: var(--sayfa); min-height: 1.5em; margin: 0 0 var(--b2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--b2); font-size: var(--y-kucuk); }
+.sohbet-durum-metin { color: var(--yazi-2); }
+.sohbet-form { position: sticky; bottom: 0; z-index: 5; display: flex; gap: var(--b2); align-items: flex-end; max-width: var(--sayfa); padding: var(--b3) 0 var(--b4); background: linear-gradient(to bottom, transparent, var(--zemin) 14px); }
+.sohbet-form::before { content: ""; position: absolute; inset: 14px 0 0; z-index: -1; background: var(--zemin); border-top: 1px solid var(--cizgi); }
+.sohbet-form textarea { flex: 1 1 auto; min-height: var(--dokun); max-height: 40vh; resize: none; }
+.sohbet-form .dugme { flex: none; }
+@media (max-width: 699px) {
+  .sohbet-form { bottom: calc(var(--sekme-yukseklik) + env(safe-area-inset-bottom)); }
+  .sohbet-form .dugme { padding-inline: var(--b3); }
+  .sohbet-mesaj { max-width: 94%; }
+}
+
+/* bitiş özeti */
+.sohbet-ozet { max-width: var(--sutun); }
+.sohbet-ozet .bolum { margin-bottom: var(--b6); }
+.sohbet-ozet-duzeltme li, .sohbet-ozet-kelime { padding: var(--b3) var(--b1); overflow-wrap: anywhere; }
+.sohbet-ozet-duzeltme p { margin: 0; }
+.sohbet-yazdigin { color: var(--yazi-2); text-decoration: line-through; text-decoration-color: var(--cizgi-guclu); }
+.sohbet-duzgun { font-family: var(--serif); font-size: var(--y-alt); margin: 2px 0 !important; }
+.sohbet-duzgun b { font-weight: 500; }
+.sohbet-ozet-baslik { overflow-wrap: anywhere; }
+.sohbet-lemma { font-family: var(--serif); font-size: var(--y-alt); font-weight: 500; }
+.sohbet-ozet-durum { display: block; font-size: var(--y-kucuk); margin-top: var(--b1); }
+.sohbet-ozet-eylem { margin-top: var(--b2); }
+.sohbet-ozet-eylem:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .sohbet-akis, .sohbet-mesaj { scroll-behavior: auto; } }
+.sohbet-ozet .sohbet-ipucu { margin: 0 0 var(--b3); }

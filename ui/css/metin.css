@@ -1,0 +1,37 @@
+/* Kendi metni ve hazırlık (#/metin), Kâğıt. Belirteçler temel.css'ten; koyu tema belirteçlerden gelir. */
+.metin-sekmeler { margin: 0 0 var(--b5); }
+.metin-form { max-width: 38rem; }
+.metin-form .alan-etiket { margin: var(--b5) 0 var(--b1); }
+.metin-form > .alan-etiket:first-child { margin-top: 0; }
+.metin-form textarea { min-height: 12rem; font-family: var(--serif); font-size: var(--y-alt); line-height: 1.6; padding: var(--b3) var(--b4); border-radius: var(--r-kart); }
+.metin-form #hz-ornek { min-height: 10rem; }
+.metin-form > p.kucuk { margin: var(--b2) 0 0; }
+.metin-giris { margin: 0 0 var(--b2); color: var(--yazi-2); }
+.metin-ayrinti { margin-top: var(--b4); }
+.metin-form > .dugme-satir { margin-top: var(--b5); }
+.metin-form > .hata-metin:empty { display: none; }
+.metin-form > .hata-metin { margin: var(--b3) 0 0; }
+
+/* hazırlık listesi: kutusuz, ince çizgili satırlar */
+.hz-ozet { margin: 0 0 var(--b3); }
+.hz-secim { display: flex; flex-wrap: wrap; gap: var(--b1); }
+.hz-liste { list-style: none; margin: 0 0 var(--b5); padding: 0; border-top: 1px solid var(--cizgi); }
+.hz-liste li { padding: 0; border-bottom: 1px solid var(--cizgi); }
+.hz-satir .hz-etiket { display: flex; align-items: flex-start; gap: var(--b3); min-height: var(--dokun); padding: var(--b3) var(--b2); cursor: pointer; }
+.hz-etiket input { flex: none; width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--vurgu); }
+.hz-metin { display: flex; flex-direction: column; gap: var(--b1); min-width: 0; }
+.hz-ust { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--b1) var(--b3); }
+.hz-ust b { font-family: var(--serif); font-weight: 600; font-size: 1.1875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.hz-bant { font-size: var(--y-etiket); color: var(--yazi-2); border: 1px solid var(--cizgi-guclu); border-radius: var(--r-kucuk); padding: 0 var(--b2); }
+.hz-anlam { color: var(--yazi-2); overflow-wrap: anywhere; }
+.hz-cumle { font-family: var(--serif); font-size: var(--y-govde); line-height: 1.5; color: var(--yazi); overflow-wrap: anywhere; padding-left: var(--b3); border-left: 2px solid var(--cizgi-guclu); }
+.hz-cumle-tr { font-size: var(--y-kucuk); color: var(--yazi-2); padding-left: var(--b3); overflow-wrap: anywhere; }
+.hz-bekleyen { margin-top: var(--b6); }
+.hz-bekleyen h3 { margin: 0 0 var(--b1); font-family: var(--serif); font-weight: 500; font-size: var(--y-bolum); }
+.hz-bekleyen > p { margin: 0 0 var(--b3); max-width: 34rem; }
+.bolum .hz-liste + .dugme-satir, .bolum .hz-bekleyen + .dugme-satir { margin-top: var(--b5); }
+
+@media (max-width: 699px) {
+  .metin-form textarea { min-height: 11rem; font-size: 16px; }
+  .metin-form > .dugme-satir > .dugme, .bolum > .dugme-satir > .dugme { flex: 1 1 auto; }
+}

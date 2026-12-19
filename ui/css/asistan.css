@@ -1,0 +1,54 @@
+/* "Sor" asistanı ("Kâğıt"): her ekranda aynı düğme; geniş ekranda sağ yan panel, dar ekranda alt sayfa. */
+.sor-dugme { position: fixed; z-index: 14; right: var(--b5); bottom: var(--b5); display: inline-flex; align-items: center; gap: var(--b2); min-height: 44px; padding: 0 var(--b4);
+  border: 1px solid var(--cizgi-guclu); border-radius: var(--r-hap); background: var(--yuzey); color: var(--yazi); font: inherit; font-weight: 600; box-shadow: var(--golge-2); cursor: pointer; }
+.sor-dugme .ikon { width: 18px; height: 18px; color: var(--vurgu); }
+.sor-dugme[hidden], .sor-panel[hidden] { display: none; }
+@media (hover: hover) { .sor-dugme:hover { background: var(--yuzey-ust); } }
+body.sor-acik .sor-dugme { display: none; }
+
+.sor-panel { position: fixed; z-index: 25; display: flex; flex-direction: column; background: var(--yuzey); color: var(--yazi); border: 1px solid var(--cizgi-guclu); box-shadow: var(--golge-3); min-height: 0; }
+.sor-ust { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--b3); padding: var(--b4) var(--b4) var(--b3); border-bottom: 1px solid var(--cizgi); }
+.sor-baslik { margin: 0; font-family: var(--serif); font-size: var(--y-bolum); }
+.sor-baglam { margin: var(--b1) 0 0; font-size: var(--y-kucuk); color: var(--yazi-2); }
+.sor-liste { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--b3) var(--b4); display: flex; flex-direction: column; gap: var(--b3); overscroll-behavior: contain; }
+.sor-mesaj { max-width: 100%; }
+.sor-kim { display: block; font-size: var(--y-etiket); font-weight: 600; color: var(--yazi-2); }
+.sor-metin { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sor-ben .sor-metin { padding: var(--b2) var(--b3); background: var(--vurgu-zemin); border-radius: var(--r); width: fit-content; max-width: 100%; }
+.sor-bos, .sor-yaziyor { margin: 0; color: var(--yazi-2); }
+.sor-hata { margin: 0; color: var(--hata); }
+.sor-form { display: flex; flex-direction: column; gap: var(--b2); padding: var(--b3) var(--b4) calc(var(--b4) + env(safe-area-inset-bottom)); border-top: 1px solid var(--cizgi); }
+.sor-form .sor-alan { resize: none; }
+.sor-form .dugme { align-self: flex-end; }
+
+/* geniş: sağ yan panel; içerik sütunu panel kadar daralır (üst üste binmez) */
+@media (min-width: 1024px) {
+  .sor-panel { top: 0; right: 0; bottom: 0; width: 22rem; border-width: 0 0 0 1px; }
+  body.sor-acik .sahne { margin-right: 22rem; }
+}
+/* orta ve dar: alt sayfa */
+@media (max-width: 1023px) {
+  .sor-panel { left: 0; right: 0; bottom: 0; height: min(34rem, 72vh); border-width: 1px 0 0; border-radius: var(--r-sayfa) var(--r-sayfa) 0 0; }
+}
+@media (max-width: 699px) {
+  .sor-dugme { right: var(--b4); bottom: calc(var(--sekme-yukseklik) + var(--b3) + env(safe-area-inset-bottom)); }
+  body.okuma-modu .sor-dugme, body.test-kabugu .sor-dugme { bottom: calc(var(--b4) + env(safe-area-inset-bottom)); }
+}
+
+/* Dar ekranda asistanı içerikten çıkarıp alt çubuğun sonuna yerleştir. */
+@media (max-width: 699px) {
+  body:not(.okuma-modu, .test-kabugu):has(.sor-dugme:not([hidden])) {
+    --sor-pay: max(44px, 14vw);
+    --sekme-yukseklik: 64px;
+  }
+  .sekme { padding-right: var(--sor-pay, 0); grid-template-columns: 1fr 1fr 1.4fr 1.3fr 1fr; }
+  .sekme :is(a, .daha-dugme) { min-width: 0; font-size: clamp(.65rem, 3vw, .75rem); }
+  body:not(.okuma-modu, .test-kabugu) .sor-dugme {
+    right: 0; bottom: env(safe-area-inset-bottom); z-index: 16; padding: 0;
+    width: var(--sor-pay); height: var(--sekme-yukseklik); border: 0; border-radius: 0;
+    box-shadow: none; background: transparent; flex-direction: column; justify-content: center; gap: 6px;
+    font-size: clamp(.65rem, 3vw, .75rem); color: var(--baglanti); line-height: 1.1;
+  }
+  body:not(.okuma-modu, .test-kabugu) .sor-dugme .ikon { width: 22px; height: 22px; }
+  .sor-dugme:focus-visible { outline-offset: -3px; }
+}

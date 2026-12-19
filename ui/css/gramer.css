@@ -1,0 +1,80 @@
+/* Gramer ("Kâğıt"): sıradaki kural kartı, seviyeye göre katlanan liste, kural sayfası, kısa test. Belirteçler temel.css'ten. */
+.gramer-ilerleme { margin: 0 0 var(--b4); color: var(--yazi-2); font-variant-numeric: tabular-nums; }
+.gramer-siradaki { margin-bottom: var(--b6); }
+.gramer-siradaki h2 { margin: 0 0 var(--b2); }
+.gramer-kalip { margin: 0 0 var(--b3); padding: var(--b2) var(--b3); border-left: 3px solid var(--vurgu); background: var(--bilgi-zemin); border-radius: 0 var(--r) var(--r) 0; color: var(--yazi); overflow-wrap: anywhere; }
+.gramer-siradaki .gramer-kalip { margin-bottom: 0; }
+.gramer-seviye { margin: 0 0 var(--b2); border-top: 1px solid var(--cizgi); }
+.gramer-seviye > summary { justify-content: flex-start; font-weight: 600; color: var(--yazi); }
+.gramer-seviye-ad { font-family: var(--serif); font-size: var(--y-alt); }
+.gramer-seviye > summary .soluk { font-weight: 400; font-size: var(--y-kucuk); }
+.gramer-seviye .satir-alt { overflow-wrap: anywhere; }
+.gramer-cip { display: inline-flex; align-items: center; gap: var(--b1); background: var(--anki-zemin); color: var(--anki-yazi); }
+.gramer-cip .ikon { width: 14px; height: 14px; }
+
+/* liste satırı: solda durum işareti (dolu onay = Öğrendim, boş daire = Öğrenilmedi), sağda yalnız sıradaki kurala "Sıradaki" */
+.gramer-seviye > summary { flex-wrap: wrap; gap: var(--b1) var(--b3); }
+.gramer-seviye-sayi { font-weight: 400; font-size: var(--y-kucuk); color: var(--yazi-2); font-variant-numeric: tabular-nums; }
+.gramer-isaret { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--yazi-3); }
+.gramer-isaret.dolu { background: var(--anki-yazi); border-color: var(--anki-yazi); color: var(--yuzey); }
+.gramer-isaret .ikon { width: 14px; height: 14px; stroke-width: 3; }
+.gramer-satir { padding: 0 var(--b2) 0 0; gap: 0; }
+.gramer-satir.liste-satir { cursor: default; }
+.gramer-isaret-dugme { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; background: none; border: 0; border-radius: var(--r); cursor: pointer; color: inherit; font: inherit; }
+.gramer-isaret-dugme:disabled { cursor: progress; opacity: 0.6; }
+.gramer-isaret-dugme:focus-visible { outline: 2px solid var(--odak); outline-offset: 0; }
+@media (hover: hover) { .gramer-isaret-dugme:not(:disabled):hover .gramer-isaret:not(.dolu) { border-color: var(--anki-yazi); } }
+.gramer-satir-bag { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: var(--b3); padding: var(--b3) 0; color: var(--yazi); text-decoration: none; border-radius: var(--r); }
+@media (hover: hover) { .gramer-satir:hover { background: var(--yuzey-2); border-radius: var(--r); } }
+.gramer-ipucu { margin: 0 0 var(--b3); font-size: var(--y-kucuk); }
+.gramer-dokun-hata:empty { display: none; }
+.gramer-dokun-hata { margin: 0 0 var(--b3); }
+.gramer-satir .satir-govde { min-width: 0; }
+.gramer-sirada-etiket { background: var(--vurgu-zemin); color: var(--yazi); }
+.gramer-satir.siradaki-kural .gramer-isaret { border-color: var(--vurgu); }
+
+/* hikâye isteği: ağırlık verilecek kurallar (0-3, yalnız öğrenilmiş) */
+.iste-gramer .gramer-secim { display: flex; flex-wrap: wrap; gap: var(--b2); margin: var(--b2) 0 0; }
+.iste-gramer .cip-dugme { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.iste-gramer .cip-dugme { gap: var(--b1); }
+.iste-gramer .cip-dugme .ikon { flex: none; width: 14px; height: 14px; }
+.iste-gramer .gramer-secim-not { margin: var(--b2) 0 0; }
+
+/* kural sayfası */
+.gramer-govde { max-width: 40rem; }
+.gramer-durum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b2) var(--b3); margin: 0 0 var(--b3); min-height: 28px; }
+.gramer-not { margin: 0 0 var(--b3); font-weight: 500; }
+.gramer-ozet { margin: 0 0 var(--b4); }
+.gramer-aciklama p, .gramer-fark p { margin: 0 0 var(--b3); }
+.gramer-aciklama ul { margin: 0 0 var(--b3); padding-left: var(--b5); }
+.gramer-aciklama li { margin-bottom: var(--b1); }
+.gramer-etiket { display: inline-block; min-width: 4.5rem; margin-right: var(--b2); font-size: var(--y-etiket); font-weight: 600; color: var(--yazi-2); text-transform: none; }
+.gramer-yanlis, .gramer-dogru { padding-left: var(--b3); border-left: 3px solid var(--vurgu); background: var(--bilgi-zemin); border-radius: 0 var(--r) var(--r) 0; }
+.gramer-yanlis { border-left-color: var(--hata); }
+.gramer-dogru { border-left-color: var(--anki-yazi); }
+.gramer-eylem { margin-top: var(--b5); }
+
+/* kısa test ve sonuç */
+.gramer-test { max-width: 34rem; }
+.gramer-soru { font-family: var(--serif); font-weight: 500; font-size: var(--y-baslik); line-height: 1.3; margin: 0 0 var(--b4); overflow-wrap: anywhere; }
+.gramer-soru:focus, .gramer-sonuc-baslik:focus { outline: none; }
+.gramer-sonuc-baslik { font-family: var(--serif); font-weight: 500; margin: 0 0 var(--b2); }
+.gramer-sonuc { list-style: none; margin: var(--b4) 0 0; padding: 0; border-top: 1px solid var(--cizgi); }
+.gramer-sonuc-soru { padding: var(--b3) var(--b2); border-bottom: 1px solid var(--cizgi); }
+.gramer-sonuc-soru p { margin: 0; overflow-wrap: anywhere; }
+.gramer-sonuc-soru p + p { margin-top: var(--b1); }
+.gramer-sonuc-dogrusu { display: flex; align-items: center; gap: var(--b2); font-weight: 600; }
+.gramer-sonuc-soru.dogru .ikon { color: var(--anki-yazi); }
+.gramer-sonuc-soru.yanlis .ikon { color: var(--hata); }
+
+/* "Sor" asistanının yeri (dalga 8); boşken görünmez */
+@media (max-width: 699px) {
+  .gramer-eylem > .dugme { width: 100%; justify-content: center; }
+  .gramer-test .dugme-satir > .dugme { width: 100%; }
+}
+
+/* Bugün: "Sıradaki" kartlarının altında tek satır (sıradaki gramer kuralı) */
+.bugun-siradaki > .kart + .bugun-gramer > .satir-adim { border-top: 1px solid var(--cizgi); }
+
+/* okuma başlığı: "Bu hikâyede ağırlık verilen gramer: a, b" (virgülle ayrılan bağlantılar) */
+.okuma-gramer { margin: var(--b2) 0 0; font-size: var(--y-kucuk); line-height: var(--l-govde); color: var(--yazi-2); overflow-wrap: anywhere; }

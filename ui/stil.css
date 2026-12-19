@@ -1,0 +1,16 @@
+/* Okur arayüzü: okuma önce, sakin palet, açık ve koyu tema. Web fontu ve CDN yok.
+   Kurallar alan başına ui/css/ altında; sıra önemlidir (temel belirteçler, ortak bileşenler, sonra ekranlar). */
+@import url("/css/temel.css");
+@import url("/css/bilesen.css");
+@import url("/css/kabuk.css");
+@import url("/css/okuma.css");
+@import url("/css/olcum.css");
+@import url("/css/kelime.css");
+@import url("/css/tekrar.css");
+@import url("/css/ekranlar.css");
+@import url("/css/bitis.css");
+@import url("/css/metin.css");
+@import url("/css/ayarlar.css");
+@import url("/css/sohbet.css");
+@import url("/css/gramer.css");
+@import url("/css/asistan.css");

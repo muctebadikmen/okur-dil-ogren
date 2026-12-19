@@ -1,0 +1,101 @@
+/* Okur tasarım belirteçleri · "Kâğıt" (sıcak kâğıt zemin, mürekkep, tek çam yeşili vurgu).
+   Tek kaynak: renk, yazı, boşluk, yarıçap, yükselti, hareket. Açık/koyu değerler `light-dark()` ile tek satırda.
+   Tema: varsayılan açık (tema.js), "gece kâğıdı" koyu; `data-tema="acik|koyu"` zorlar, öznitelik yoksa sistem.
+   İkincil metin için --yazi-2, dekoratif öğeler için --yazi-3 kullanılır. */
+:root {
+  color-scheme: light dark;
+
+  /* ---------- yüzeyler ---------- */
+  --zemin: light-dark(#f8f9f6, #131c1c);
+  --yuzey: light-dark(#ffffff, #1c2828);
+  --yuzey-2: light-dark(#edf0ec, #101818);
+  --yuzey-ust: light-dark(#ffffff, #253535);
+
+  /* ---------- yazı ---------- */
+  --yazi: light-dark(#192e2c, #eaf2ee);
+  --yazi-2: light-dark(#556764, #a9bcb8);
+  --yazi-3: light-dark(#758682, #91a39e);
+  --okuma-yazi: light-dark(#242f2d, #e4ebe5);
+
+  /* ---------- çizgiler ---------- */
+  --cizgi: light-dark(#dee5df, #314141);
+  --cizgi-guclu: light-dark(#cdd7d1, #425655);
+  --kenar: light-dark(#84918b, #738885);
+
+  /* ---------- tek vurgu (çam yeşili): yalnız ana eylem, bağlantı, seçili durum ---------- */
+  --vurgu: light-dark(#11685e, #81d7c6);
+  --vurgu-ust: light-dark(#0a534b, #a3e6da);
+  --vurgu-ustu: light-dark(#ffffff, #0d2926);
+  --baglanti: light-dark(#0d6157, #90dece);
+  --vurgu-zemin: light-dark(#deefe9, #213f3c);
+  --odak: light-dark(#11685e, #81d7c6);
+
+  /* ---------- anlam renkleri (mat, kâğıt ailesi) ---------- */
+  --hata: light-dark(#9b2c1f, #f0a396);            /* zemin 6,6 / 8,7 ; kendi zemininde 5,9 / 7,5 */
+  --hata-zemin: light-dark(#f6ddd6, #3a1f1a);
+  --hata-dolgu: light-dark(#9b2c1f, #f0a396);      /* bildirim dolgusu */
+  --hata-dolgu-yazi: light-dark(#fff8f0, #1c1915);
+  --uyari-yazi: light-dark(#865210, #f0c47f);
+  --uyari-zemin: light-dark(#fbf0da, #41341e);
+  --anki-yazi: light-dark(#4f6b3a, #b3cc96);       /* zeytin: Anki'de ; kendi zemininde 4,9 / 7,9 */
+  --anki-zemin: light-dark(#e6ebd6, #263020);
+  --bilgi-zemin: light-dark(#ecf2ee, #243331);
+
+  /* yalnız "deneme verisi" etiketi */
+  --deneme: light-dark(#6a4f86, #cdb6e6);
+  --deneme-zemin: light-dark(#ece3f0, #2e2638);
+
+  /* metindeki işaretler */
+  --isaret-ankide: light-dark(#4f6b3a, #b3cc96);   /* Anki'de: düz alt çizgi (zeytin) */
+  --isaret: light-dark(#f3dfa8, #4a3f22);          /* hedef kelime vurgusu (bitmiş hikâyede) */
+
+  /* ---------- yazı tipleri (web fontu yok) ---------- */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+
+  /* ---------- yazı ölçeği: 13 / 15 / 17 / 20 / 26 / 34 ---------- */
+  --y-etiket: 0.8125rem;   --l-etiket: 1.4;      /* 13: üst etiket, durum hapı */
+  --y-kucuk: 0.8125rem;    --l-kucuk: 1.5;       /* 13: ikincil not */
+  --y-govde: 0.9375rem;    --l-govde: 1.55;      /* 15: arayüz gövdesi */
+  --y-alt: 1.0625rem;      --l-alt: 1.45;        /* 17: satır başlığı, anlam */
+  --y-bolum: 1.25rem;      --l-bolum: 1.3;       /* 20: bölüm başlığı (h2), serif */
+  --y-baslik: 1.625rem;    --l-baslik: 1.2;      /* 26 */
+  --y-sayfa: clamp(1.875rem, 1.4rem + 1.25vw, 2.5rem); --l-sayfa: 1.15;  /* h1: 30-40, serif */
+  --y-gosterim: 2.125rem;  --l-gosterim: 1.1;    /* 34: ekranda en çok bir */
+  --y-kelime: clamp(2.25rem, 8vw, 2.75rem);      /* test kartındaki tek kelime */
+
+  /* ---------- boşluk: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 ---------- */
+  --b1: 4px; --b2: 8px; --b3: 12px; --b4: 16px; --b5: 24px; --b6: 32px; --b7: 48px; --b8: 64px;
+
+  /* ---------- yarıçap ---------- */
+  --r-kucuk: 6px; --r: 10px; --r-kart: 18px; --r-sayfa: 18px; --r-hap: 999px;
+
+  /* ---------- yükselti: sıcak, çok hafif; koyuda koyu gölge + ince kenar ---------- */
+  --golge-halka: light-dark(transparent, #314141);
+  --golge-1: 0 1px 2px light-dark(rgb(18 47 40 / .06), rgb(0 0 0 / .35)), 0 6px 18px light-dark(rgb(18 47 40 / .035), rgb(0 0 0 / .25));
+  --golge-2: 0 0 0 1px var(--golge-halka), 0 2px 6px light-dark(rgb(18 47 40 / .08), rgb(0 0 0 / .4)), 0 16px 40px light-dark(rgb(18 47 40 / .12), rgb(0 0 0 / .45));
+  --golge-3: 0 0 0 1px var(--golge-halka), 0 -4px 12px light-dark(rgb(18 47 40 / .06), rgb(0 0 0 / .35)), 0 24px 56px light-dark(rgb(18 47 40 / .16), rgb(0 0 0 / .55));
+
+  /* ---------- hareket ---------- */
+  --sure: 160ms;            /* genel geçiş */
+  --sure-kisa: 80ms;        /* düğme basışı */
+  --sure-kelime: 120ms;     /* dokunulan kelime yıkaması */
+  --sure-kart: 140ms;       /* kelime kartı belirişi */
+  --sure-sayfa: 180ms;      /* ekran geçişi */
+  --egri: cubic-bezier(.2, .7, .2, 1);
+
+  /* ---------- ölçüler ---------- */
+  --dokun: 44px;            /* en küçük dokunma hedefi */
+  --sutun: 36rem;           /* okuma sütunu */
+  --sayfa: 47rem;           /* içerik sütunu */
+  --yan-genislik: 244px;    /* masaüstü gezinme sütunu */
+  --ray-genislik: 68px;     /* orta genişlik ikon rayı */
+  --sekme-yukseklik: 60px;  /* telefon alt sekme çubuğu */
+}
+:root[data-tema="acik"] { color-scheme: light; }
+:root[data-tema="koyu"] { color-scheme: dark; --manzara-opaklik: .7; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema]) { --manzara-opaklik: .7; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr" data-tema="acik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Okur: Dil Öğrenmenin En Kolay Yolu</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<!-- Okur işareti (ayraçlı O): kenar çubuğu ve odak modu aynı tanımı kullanır; dosya hâli /logo.svg (favicon) -->
+<svg hidden><symbol id="okur-isaret" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="currentColor"/><path d="M28.5 0H35.5V36.5L32 33.2L28.5 36.5Z" fill="var(--marka-ayrac)"/><path fill="var(--marka-o)" fill-rule="evenodd" transform="rotate(-8 32 35)" d="M15.5 35a16.5 18.5 0 1 0 33 0a16.5 18.5 0 1 0-33 0ZM22.4 35a9.6 13.6 0 1 0 19.2 0a9.6 13.6 0 1 0-19.2 0Z"/></symbol></svg>
+<a class="atla" href="#icerik" id="atla">İçeriğe geç</a>
+
+<!-- masaüstü: sol gezinme sütunu (≥ 1024 px) · orta genişlik: ikon rayı · telefon: gizli, alt sekme çubuğu -->
+<aside class="yan" id="yan">
+  <div class="yan-ust">
+    <a class="marka" id="marka" href="#/bugun" aria-label="Okur, Bugün"><svg class="amblem" viewBox="0 0 64 64" aria-hidden="true"><use href="#okur-isaret"/></svg><span class="marka-ad">Okur<span class="marka-alt">Dil Öğrenmenin En Kolay Yolu</span></span></a>
+    <span class="etiket deneme deneme-etiket" id="deneme" hidden>deneme verisi</span>
+  </div>
+  <nav class="gezin gezin-ust" aria-label="Bölümler">
+    <a href="#/bugun" data-bolum="bugun"><span data-ikon="bugun"></span><span class="gezin-ad">Bugün</span></a>
+    <a href="#/hikayeler" data-bolum="hikayeler"><span data-ikon="oku"></span><span class="gezin-ad">Oku</span></a>
+    <a href="#/kelimeler" data-bolum="kelimeler"><span data-ikon="kelimeler"></span><span class="gezin-ad">Kelimeler</span></a>
+    <a href="#/gramer" data-bolum="gramer"><span data-ikon="kalem"></span><span class="gezin-ad">Gramer</span></a>
+    <a href="#/ilerleme" data-bolum="ilerleme"><span data-ikon="ilerleme"></span><span class="gezin-ad">İlerleme</span></a>
+    <a href="#/sohbet" data-bolum="sohbet"><span data-ikon="sohbet"></span><span class="gezin-ad">Sohbet</span></a>
+  </nav>
+  <nav class="gezin gezin-ikincil" aria-label="Diğer">
+    <a href="#/metin" data-bolum="metin"><span data-ikon="metin"></span><span class="gezin-ad">Kendi metnin</span></a>
+    <a href="#/ice-aktar" data-bolum="ice-aktar"><span data-ikon="ice-aktar"></span><span class="gezin-ad">Listeni içe aktar</span></a>
+    <a href="#/yoklama" data-bolum="yoklama"><span data-ikon="sina"></span><span class="gezin-ad">Bildiklerimi sına</span></a>
+    <a href="#/olcum?yeniden=1" data-bolum="olcum"><span data-ikon="olcum"></span><span class="gezin-ad" data-olcum-etiket>Seviyeni ölç</span></a>
+  </nav>
+  <div class="yan-alt">
+    <label class="dil-sec" id="dil-kap" hidden><span data-ikon="dil"></span><span class="gizli">Dil</span><select id="dil" data-dil aria-label="Görüntülenen dil"></select></label>
+    <a id="anki-durum" class="anki-durum" href="#/anki" data-bolum="anki" aria-label="Anki durumu"><span class="nokta-kap"><span data-ikon="anki"></span><span class="nokta" aria-hidden="true"></span></span><span class="gezin-ad ust-metin">Anki</span></a>
+    <a id="ayar-bag" href="#/ayarlar" data-bolum="ayarlar"><span data-ikon="ayarlar"></span><span class="gezin-ad">Ayarlar</span></a>
+  </div>
+</aside>
+
+<!-- odak modu (ölçüm, temel kelimeler, yoklama): gezinme gizli, ince ilerleme çizgisi ve "Çık" -->
+<header class="odak-ust" id="ust">
+  <span class="odak-marka" aria-hidden="true"><svg class="amblem" viewBox="0 0 64 64"><use href="#okur-isaret"/></svg>Okur</span>
+  <a id="cik" class="ust-cik" href="#/bugun" hidden><span data-ikon="kapat"></span><span>Çık</span></a>
+  <div class="odak-ilerleme" id="odak-ilerleme" hidden><span></span></div>
+</header>
+
+<div class="sahne" id="sahne">
+  <a id="is-gosterge" class="is-gosterge" href="#/bugun" hidden></a>
+  <main id="icerik" tabindex="-1"><div class="iskelet" role="status" aria-label="Yükleniyor"><span class="iskelet-satir" aria-hidden="true"></span><span class="iskelet-satir" aria-hidden="true"></span><span class="iskelet-satir" aria-hidden="true"></span></div></main>
+</div>
+
+<!-- telefon: alt sekme çubuğu + "Daha fazla" menüsü -->
+<nav class="sekme" id="sekme" aria-label="Bölümler (alt çubuk)">
+  <a href="#/bugun" data-bolum="bugun"><span data-ikon="bugun"></span><span>Bugün</span></a>
+  <a href="#/hikayeler" data-bolum="hikayeler"><span data-ikon="oku"></span><span>Oku</span></a>
+  <a href="#/kelimeler" data-bolum="kelimeler"><span data-ikon="kelimeler"></span><span>Kelimeler</span></a>
+  <a href="#/ilerleme" data-bolum="ilerleme"><span data-ikon="ilerleme"></span><span>İlerleme</span></a>
+  <button type="button" class="daha-dugme" data-daha aria-haspopup="true" aria-expanded="false" aria-controls="daha-menu"><span data-ikon="daha"></span><span>Diğer</span></button>
+</nav>
+<div id="daha-menu" class="daha-menu" role="menu" aria-label="Diğer ekranlar" hidden>
+  <span class="etiket deneme deneme-etiket" hidden>deneme verisi</span>
+  <a role="menuitem" href="#/gramer" data-bolum="gramer"><span data-ikon="kalem"></span>Gramer</a>
+  <a role="menuitem" href="#/sohbet" data-bolum="sohbet"><span data-ikon="sohbet"></span>Sohbet</a>
+  <a role="menuitem" href="#/metin" data-bolum="metin"><span data-ikon="metin"></span>Kendi metnin</a>
+  <a role="menuitem" href="#/ice-aktar" data-bolum="ice-aktar"><span data-ikon="ice-aktar"></span>Listeni içe aktar</a>
+  <a role="menuitem" href="#/yoklama" data-bolum="yoklama"><span data-ikon="sina"></span>Bildiklerimi sına</a>
+  <a role="menuitem" href="#/olcum?yeniden=1" data-bolum="olcum"><span data-ikon="olcum"></span><span data-olcum-etiket>Seviyeni ölç</span></a>
+  <hr>
+  <a role="menuitem" href="#/anki" data-bolum="anki"><span data-ikon="anki"></span>Anki</a>
+  <a role="menuitem" href="#/ayarlar" data-bolum="ayarlar"><span data-ikon="ayarlar"></span>Ayarlar</a>
+  <label class="dil-sec dil-sec-menu" hidden><span data-ikon="dil"></span><span class="gizli">Dil</span><select data-dil aria-label="Görüntülenen dil"></select></label>
+</div>
+<div id="bildirimler" aria-live="polite"></div>
+<div id="asistan"></div>
+<script type="module" src="/js/ana.js"></script>
+</body>
+</html>

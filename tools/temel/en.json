@@ -1,0 +1,186 @@
+{
+ "dil": "en",
+ "kaynak": "Sabit başlangıç listesi: 30 kelimenin hepsi Okur İngilizce veri paketinin sıklık sırasında ilk 500'de (okur-en-2026.10.1, rank). Anlamlar ve örnek cümleler elle yazıldı; biçim akis_olcum.temel_dogrula ile denetlenir.",
+ "kelimeler": [
+  {
+   "lemma": "be",
+   "anlam": "olmak",
+   "ornek": "I want to be a teacher.",
+   "ornek_tr": "Öğretmen olmak istiyorum."
+  },
+  {
+   "lemma": "have",
+   "anlam": "sahip olmak, -si olmak",
+   "ornek": "I have a dog.",
+   "ornek_tr": "Bir köpeğim var."
+  },
+  {
+   "lemma": "go",
+   "anlam": "gitmek",
+   "ornek": "We go to school every day.",
+   "ornek_tr": "Her gün okula gideriz."
+  },
+  {
+   "lemma": "want",
+   "anlam": "istemek",
+   "ornek": "I want some water.",
+   "ornek_tr": "Biraz su istiyorum."
+  },
+  {
+   "lemma": "like",
+   "anlam": "sevmek, hoşlanmak",
+   "ornek": "I like music.",
+   "ornek_tr": "Müziği severim."
+  },
+  {
+   "lemma": "know",
+   "anlam": "bilmek",
+   "ornek": "I know her name.",
+   "ornek_tr": "Onun adını biliyorum."
+  },
+  {
+   "lemma": "see",
+   "anlam": "görmek",
+   "ornek": "I see a cat.",
+   "ornek_tr": "Bir kedi görüyorum."
+  },
+  {
+   "lemma": "come",
+   "anlam": "gelmek",
+   "ornek": "Come here, please.",
+   "ornek_tr": "Lütfen buraya gel."
+  },
+  {
+   "lemma": "make",
+   "anlam": "yapmak",
+   "ornek": "I make tea in the morning.",
+   "ornek_tr": "Sabahları çay yaparım."
+  },
+  {
+   "lemma": "eat",
+   "anlam": "yemek",
+   "ornek": "We eat bread.",
+   "ornek_tr": "Ekmek yeriz."
+  },
+  {
+   "lemma": "drink",
+   "anlam": "içmek",
+   "ornek": "I drink milk.",
+   "ornek_tr": "Süt içerim."
+  },
+  {
+   "lemma": "water",
+   "anlam": "su",
+   "ornek": "The water is cold.",
+   "ornek_tr": "Su soğuk."
+  },
+  {
+   "lemma": "food",
+   "anlam": "yiyecek, yemek",
+   "ornek": "The food is hot.",
+   "ornek_tr": "Yemek sıcak."
+  },
+  {
+   "lemma": "house",
+   "anlam": "ev",
+   "ornek": "My house is small.",
+   "ornek_tr": "Evim küçük."
+  },
+  {
+   "lemma": "day",
+   "anlam": "gün",
+   "ornek": "It is a nice day.",
+   "ornek_tr": "Güzel bir gün."
+  },
+  {
+   "lemma": "time",
+   "anlam": "zaman, vakit",
+   "ornek": "What time is it?",
+   "ornek_tr": "Saat kaç?"
+  },
+  {
+   "lemma": "people",
+   "anlam": "insanlar",
+   "ornek": "Many people live here.",
+   "ornek_tr": "Burada çok insan yaşıyor."
+  },
+  {
+   "lemma": "friend",
+   "anlam": "arkadaş",
+   "ornek": "She is my friend.",
+   "ornek_tr": "O benim arkadaşım."
+  },
+  {
+   "lemma": "good",
+   "anlam": "iyi",
+   "ornek": "This is a good book.",
+   "ornek_tr": "Bu iyi bir kitap."
+  },
+  {
+   "lemma": "big",
+   "anlam": "büyük",
+   "ornek": "The dog is big.",
+   "ornek_tr": "Köpek büyük."
+  },
+  {
+   "lemma": "new",
+   "anlam": "yeni",
+   "ornek": "I have a new phone.",
+   "ornek_tr": "Yeni bir telefonum var."
+  },
+  {
+   "lemma": "work",
+   "anlam": "çalışmak; iş",
+   "ornek": "I work in a shop.",
+   "ornek_tr": "Bir dükkânda çalışıyorum."
+  },
+  {
+   "lemma": "say",
+   "anlam": "söylemek, demek",
+   "ornek": "Say it again, please.",
+   "ornek_tr": "Lütfen tekrar söyle."
+  },
+  {
+   "lemma": "look",
+   "anlam": "bakmak",
+   "ornek": "Look at the sky.",
+   "ornek_tr": "Gökyüzüne bak."
+  },
+  {
+   "lemma": "child",
+   "anlam": "çocuk",
+   "ornek": "The child is happy.",
+   "ornek_tr": "Çocuk mutlu."
+  },
+  {
+   "lemma": "book",
+   "anlam": "kitap",
+   "ornek": "I read a book every week.",
+   "ornek_tr": "Her hafta bir kitap okurum."
+  },
+  {
+   "lemma": "car",
+   "anlam": "araba",
+   "ornek": "His car is red.",
+   "ornek_tr": "Onun arabası kırmızı."
+  },
+  {
+   "lemma": "help",
+   "anlam": "yardım etmek",
+   "ornek": "Can you help me?",
+   "ornek_tr": "Bana yardım edebilir misin?"
+  },
+  {
+   "lemma": "need",
+   "anlam": "ihtiyacı olmak",
+   "ornek": "I need a pen.",
+   "ornek_tr": "Bir kaleme ihtiyacım var."
+  },
+  {
+   "lemma": "give",
+   "anlam": "vermek",
+   "ornek": "Give me the key, please.",
+   "ornek_tr": "Lütfen anahtarı bana ver."
+  }
+ ]
+}

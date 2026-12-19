@@ -1,0 +1,95 @@
+/* İçe aktarma ve yoklama ekranları (U6). Belirteçler temel.css'ten. */
+
+/* ---------- içe aktarma (Kâğıt) ---------- */
+.ice-girdi textarea { min-height: 14rem; font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: var(--y-kucuk); line-height: 1.6; tab-size: 8; white-space: pre; overflow-x: auto; padding: var(--b3) var(--b4); border-radius: var(--r-kart); }
+.ice-girdi .alan { margin-top: 0; }
+.ice-girdi > p { margin: var(--b3) 0 0; min-height: 1.5em; }
+.ice-girdi details { margin-top: var(--b4); }
+.dosya-sec { position: relative; cursor: pointer; border: 1px solid var(--cizgi-guclu); border-radius: var(--r); }
+.dosya-sec:focus-within { outline: 2px solid var(--odak); outline-offset: 2px; }
+.dosya-sec input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+@media (hover: hover) { .dosya-sec:hover { background: var(--yuzey-2); } }
+.ice-kontrol-not { margin: 0 0 var(--b5); max-width: 34rem; }
+.ice-secim { display: flex; flex-wrap: wrap; gap: var(--b1); }
+.bolum > .segment.dikey { max-width: 34rem; }
+.bolum > p.kucuk { margin: var(--b3) 0 0; max-width: 34rem; }
+
+/* önizleme tablosu: kutusuz, ince çizgili satırlar */
+.tablo-kap { overflow-x: auto; }
+.ice-tablo { width: 100%; border-collapse: collapse; table-layout: auto; }
+.ice-tablo thead { border-bottom: 1px solid var(--cizgi); }
+.ice-tablo th { text-align: left; color: var(--yazi-2); font-weight: 500; font-size: var(--y-etiket); padding: 0 var(--b2) var(--b2); }
+.ice-tablo td { vertical-align: middle; padding: var(--b2); border-bottom: 1px solid var(--cizgi); }
+.ice-tablo .ice-kutu { width: var(--dokun); padding: 0; text-align: center; }
+.ice-tablo .ice-kutu input { width: 1.25rem; height: 1.25rem; margin: 0; min-height: 0; accent-color: var(--vurgu); }
+.ice-tablo .ice-kelime { font-family: var(--serif); font-weight: 600; font-size: 1.1875rem; overflow-wrap: anywhere; }
+.ice-tablo .ice-anlam { color: var(--yazi-2); font-size: var(--y-govde); }
+.ice-tablo .ice-anlam input { min-height: 36px; padding: var(--b1) var(--b2); width: 100%; }
+.ice-tablo .ice-not { text-align: right; white-space: nowrap; }
+@media (max-width: 40rem) {
+  .ice-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ice-tablo tr { display: grid; grid-template-columns: var(--dokun) minmax(0, 1fr); column-gap: var(--b2); border-bottom: 1px solid var(--cizgi); padding: var(--b2) 0; }
+  .ice-tablo td { display: block; border: 0; padding: 0; min-width: 0; }
+  .ice-tablo .ice-kutu { grid-row: 1 / span 3; align-self: start; }
+  .ice-tablo .ice-not { text-align: left; white-space: normal; }
+  .ice-tablo .ice-not:empty { display: none; }
+}
+@media (max-width: 699px) { .ice-girdi .dugme-satir > .dugme, .bolum > .dugme-satir > .dugme { flex: 1 1 auto; } }
+
+/* bağlantı olan düğme (a.dugme) de düğme gibi çerçevelenir: temele taşınmalı */
+a.dugme.bag-dugme { border: 1px solid var(--cizgi-guclu); border-radius: var(--r); }
+.bolum > p.soluk { margin-top: var(--b3); }
+
+/* ---------- soru akışı (yoklama ve içe aktarma kontrolü): kutusuz, kâğıt üstünde tek soru ---------- */
+.soru-akisi { max-width: 34rem; }
+.soru-sayac { margin: 0 0 var(--b2); font-size: var(--y-etiket); color: var(--yazi-2); font-variant-numeric: tabular-nums; }
+.soru-kelime { font-family: var(--serif); font-weight: 500; font-size: var(--y-gosterim); line-height: 1.2; margin: 0 0 var(--b2); overflow-wrap: anywhere; }
+.soru-kelime:focus { outline: none; }
+.soru-ipucu { margin: 0 0 var(--b5); color: var(--yazi-2); }
+.soru-secenek { margin: 0; }
+.soru-secenek .segment-oge span { justify-content: flex-start; text-align: left; transition: border-color var(--sure), background var(--sure); }
+.soru-secenek .segment-oge.dogru span, .soru-secenek .segment-oge.dogru input:checked + span { border-color: var(--anki-yazi); background: var(--anki-zemin); color: var(--yazi); box-shadow: none; }
+.soru-secenek .segment-oge.yanlis span, .soru-secenek .segment-oge.yanlis input:checked + span { border-color: var(--hata); background: var(--hata-zemin); color: var(--yazi); box-shadow: none; }
+.soru-secenek .segment-oge.dogru span::after, .soru-secenek .segment-oge.yanlis span::after { margin-left: auto; padding-left: var(--b3); font-size: var(--y-etiket); font-weight: 600; flex: none; }
+.soru-secenek .segment-oge.dogru span::after { content: "\2713"; color: var(--anki-yazi); }
+.soru-secenek .segment-oge.yanlis span::after { content: "\00d7"; color: var(--hata); }
+.soru-secenek .segment-oge input:disabled { cursor: default; }
+.soru-geri { margin-top: var(--b4); }
+.soru-geri:empty { margin: 0; }
+.soru-dogru, .soru-yanlis { display: flex; align-items: center; gap: var(--b2); margin: 0; font-weight: 600; }
+.soru-dogru .ikon { color: var(--anki-yazi); }
+.soru-yanlis .ikon { color: var(--hata); }
+.soru-geri .panel { margin: var(--b4) 0 0; }
+.soru-ogren .alan { margin: var(--b2) 0; }
+.soru-akisi .dugme-satir { margin-top: var(--b5); }
+.soru-ayrinti { margin-top: var(--b6); max-width: 34rem; }
+@media (max-width: 699px) { .soru-kelime { font-size: var(--y-baslik); } .soru-akisi .dugme-satir > .dugme { width: 100%; } }
+
+/* ---------- Anki ekranı (Kâğıt) ---------- */
+.anki-baglanti:empty { display: none; }
+.anki-baglanti { margin: 0 0 var(--b5); }
+.anki-baglanti p { margin: 0 0 var(--b1); }
+.anki-liste { list-style: none; margin: 0 0 var(--b4); padding: 0; border-top: 1px solid var(--cizgi); }
+.anki-kelime { display: flex; align-items: baseline; gap: var(--b3); padding: var(--b3) var(--b2); border-bottom: 1px solid var(--cizgi); min-width: 0; }
+.anki-kelime b { flex: none; font-family: var(--serif); font-weight: 600; font-size: 1.1875rem; line-height: 1.3; }
+.anki-anlam { min-width: 0; color: var(--yazi-2); overflow-wrap: anywhere; }
+.anki-eylem { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b2); margin-top: var(--b4); }
+.anki-eylem .anki-gonder { margin: 0; flex: 1 1 100%; }
+.anki-ayrinti { margin-top: var(--b3); }
+.anki-ayrinti p { margin: var(--b2) 0 0; }
+@media (max-width: 699px) {
+  .anki-eylem > .dugme { width: 100%; }
+  .anki-kelime { flex-direction: column; gap: 0; }
+}
+.anki-karar { margin: var(--b6) 0 var(--b6); }
+.anki-karar .satir-listesi { border-top: 1px solid var(--cizgi); }
+.anki-baglanti + .bolum { margin-top: 0; }
+
+/* içe aktarma özetleri: geniş ekranda sütun, telefonda etiket solda değer sağda */
+.ice-ozet { margin-bottom: var(--b4); }
+.ice-ozet .sayi-satiri.yatay dd { font-family: var(--serif); font-size: var(--y-bolum); line-height: 1.3; }
+@media (max-width: 699px) {
+  .ice-ozet .sayi-satiri > div { flex-direction: row; align-items: baseline; justify-content: space-between; padding: var(--b2) 0; }
+  .ice-ozet .sayi-satiri dd { text-align: right; font-size: var(--y-alt); }
+  .ice-ozet .sayi-satiri dt { font-size: var(--y-govde); }
+}

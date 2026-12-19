@@ -1,0 +1,15 @@
+# Öğrenci verisi depoya girmez: kayıtların yalnız bu bilgisayarda kalır (git pull onlara dokunmaz).
+veri/*
+!veri/README.md
+veri-deneme*/
+veri-yedek*/
+
+# Geçici dosyalar
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Kişisel ayarlar
+.claude/settings.local.json
+CLAUDE.local.md
