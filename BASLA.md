@@ -15,7 +15,6 @@ yapılan model istekleri gider (hikâye, sözlük, sohbet). Sesli kart istersen 
    adresinden kur, terminalde `claude` yazıp hesabınla giriş yap.
 4. **Anki ve AnkiConnect (kartlar için):** docs/anki-kurulumu-ogrenci.md dosyasında adım adım var. AnkiConnect eklenti kodu: **2055492159**.
    Anki olmadan da başlayabilirsin; kelimelerin bekler, Anki'yi kurunca gönderilir.
-   <!-- KARAR K4: Anki zorunlu mu, yoksa Anki olmadan da başlanabilir mi (şimdilik "kartlar için" yazıldı) -->
 5. **edge-tts (isteğe bağlı):** kartlara ses ekler. Kurmazsan kartların sesi olmaz. Terminalde: `pipx install edge-tts` ya da `python3 -m pip install edge-tts`.
 
 ## Başlamak: 5 adım
