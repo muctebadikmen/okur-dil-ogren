@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" alt="Okur" width="160">
+  <img src="docs/logo-mark.svg" alt="Okur" width="112">
 </p>
 
 <h1 align="center">Okur: Dil Öğrenmenin En Kolay Yolu</h1>
