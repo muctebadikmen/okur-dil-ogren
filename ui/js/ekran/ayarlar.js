@@ -152,18 +152,42 @@ export default async function ayarlar(kok, ctx) {
   const seviyeBolum = (ozet) => bolum(`Seviye · ${dilAd(dil)}`, {},
     satir(olcumEtiketi(ozet), "Seviye yalnız sen onaylarsan değişir.", dugme(ozet && (ozet.kelime_tahmini || ozet.seviye) ? "Yeniden ölç" : "Ölç", { onclick: () => { location.hash = "#/olcum"; } })));
 
+  // ---- Yapay zeka motoru (tek global ayar `motor`): Otomatik, Claude Code, Codex. Yanında hangisinin kullanıldığı. ----
+  const MOTOR_AD = { claude: "Claude Code", codex: "Codex" };
+  const motorMetni = () => {
+    const m = (durum.baglam && durum.baglam.model) || {};
+    const kurulu = m.motorlar || {};
+    const ad = m.motor ? MOTOR_AD[m.motor] : null;
+    const t = !ad ? "Bu bilgisayarda Claude Code da Codex de bulunamadı."
+      : kurulu[m.motor] ? `Şu an kullanılan: ${ad}.` : `Seçili: ${ad}, ama bu bilgisayarda bulunamadı.`;
+    return m.sahte ? `${t} Deneme modu: yanıtlar sahte.` : t;
+  };
+  const motorBolum = () => {
+    const n = notYeri();
+    const bilgi = h("span", { sinif: "motor-bilgi", "aria-live": "polite" }, motorMetni());
+    const ayar = () => ((durum.baglam && durum.baglam.model && durum.baglam.model.motor_ayar) || "otomatik");
+    const sec = h("select", { id: "ay-motor", onchange: async () => {
+      const once = ayar();
+      if (await kaydet(n, "motor", sec.value)) bilgi.textContent = motorMetni();
+      else sec.value = once;
+    } }, [["otomatik", "Otomatik"], ["claude", "Claude Code"], ["codex", "Codex"]].map(([k, ad]) => h("option", { value: k }, ad)));
+    sec.value = ayar();
+    return bolum("Yapay zeka", {},
+      satir("Yapay zeka motoru", ["Hikâyeleri, sözlüğü ve sohbeti yazan araç. Otomatik: Claude Code varsa o, yoksa Codex. ", bilgi], sec, n, { id: "ay-motor" }));
+  };
+
   const gorunumBolum = () => bolum("Görünüm", {},
     satir("Tema", "Yalnız bu tarayıcıda saklanır.", secimGrubu([["sistem", "Sistem"], ["acik", "Açık"], ["koyu", "Koyu"]], temaOku(), (d) => temaYaz(d), { etiket: "Tema" })));
 
   if (!dil) {
     temizle(kok, baslik(), h("div", { sinif: "ayarlar" },
       bolum("Dil", {}, h("p", { sinif: "soluk" }, "Henüz dil eklemedin."), dugme("Dil ekle", { tur: "birincil", onclick: () => { location.hash = "#/baslangic"; } })),
-      gorunumBolum()));
+      motorBolum(), gorunumBolum()));
     return;
   }
   const ozet = await ozetAl(false).catch(() => null);
   if (!ctx.aktif()) return;
-  temizle(kok, baslik(), h("div", { sinif: "ayarlar" }, okumaBolum(), ankiBolum(), tempoBolum(), ilgiHedefBolum(), dilBolum(), seviyeBolum(ozet), gorunumBolum()));
+  temizle(kok, baslik(), h("div", { sinif: "ayarlar" }, okumaBolum(), ankiBolum(), tempoBolum(), ilgiHedefBolum(), dilBolum(), seviyeBolum(ozet), motorBolum(), gorunumBolum()));
   // Bugün'deki "İlgi alanlarını seç" bağlantısı doğrudan ilgi satırına gelir.
   if (ctx.sorgu && ctx.sorgu.get("ilgi")) { const y = kok.querySelector("#ayar-ilgi"); if (y) { y.scrollIntoView({ block: "start" }); y.querySelector("button, input")?.focus({ preventScroll: true }); } }
 }

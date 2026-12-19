@@ -5,7 +5,7 @@
 //   yukleniyor  iskelet + "Anlamı aranıyor…" (3 sn sonra geçen süre)
 //   hazir       sozluk (+ yaklasik: başka cümleden, "Bu cümleye göre bak"); sozluk.emin === false: "kesin değil"
 //   hata        "Anlam şu an alınamadı." + "Tekrar dene"
-//   modelyok    claude komutu yok: anlamı kendin yazıp kaydedebilirsin
+//   modelyok    yapay zeka aracı yok: anlamı kendin yazıp kaydedebilirsin
 // Özel ad (kart.ad) anlam hâllerinden bağımsız: yalnız "özel ad", kayıt yok.
 import { h, temizle } from "../dom.js";
 import { dugme, iskelet } from "./ui.js";
@@ -107,7 +107,7 @@ export function kelimeKarti(girdi, eylem) {
       return;
     }
     if (a.durum === "modelyok") {
-      temizle(anlamYer, h("p", { sinif: "bilgi kucuk" }, "Sözlük için ", h("code", null, "claude"), " komutu bulunamadı. Anlamı kendin yazıp kaydedebilirsin."));
+      temizle(anlamYer, h("p", { sinif: "bilgi kucuk" }, "Sözlük için yapay zeka aracı (Claude Code ya da Codex) bulunamadı. Anlamı kendin yazıp kaydedebilirsin."));
       return;
     }
     const s = a.sozluk || {};

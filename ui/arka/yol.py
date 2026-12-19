@@ -36,6 +36,32 @@ MERDIVEN_ALT = 8
 MERDIVEN_UST = 12000
 GRAMER_SEVIYELERI = ["A1", "A2", "B1", "B2", "C1", "C2"]
 
+# Yapay zeka motoru (MOTOR): öncelik OKUR_MOTOR > öğrencinin `motor` ayarı > otomatik (claude varsa claude, yoksa codex).
+MOTORLAR = ("claude", "codex")
+MOTOR_SECENEKLERI = ("otomatik",) + MOTORLAR
+MOTOR_AD = {"claude": "Claude Code", "codex": "Codex"}
+
+
+def motor_sec(ortam_motor, ayar_motor, claude_var: bool, codex_var: bool) -> tuple:
+    """(seçilen motor ya da None, kaynak: ortam | ayar | otomatik). Açık seçim kurulu olmasa da korunur (çağrı model_yok verir)."""
+    if ortam_motor in MOTORLAR:
+        return ortam_motor, "ortam"
+    if ayar_motor in MOTORLAR:
+        return ayar_motor, "ayar"
+    if claude_var:
+        return "claude", "otomatik"
+    if codex_var:
+        return "codex", "otomatik"
+    return None, "otomatik"
+
+
+def program_bul(env: dict, degisken: str, varsayilan: str) -> str | None:
+    """OKUR_CLAUDE / OKUR_CODEX (ad ya da dosya yolu) ya da PATH'te varsayılan ad."""
+    ad = (env.get(degisken) or "").strip()
+    if ad:
+        return shutil.which(ad) or (ad if Path(ad).is_file() else None)
+    return shutil.which(varsayilan)
+
 
 class OrtamHatasi(Exception):
     """Sunucu açılmamalı (çıkış 2)."""
@@ -53,7 +79,10 @@ class Ayar:
     anki_yok: bool = False                # --anki-yok: araçlara --anki-yok, Anki işleri 503
     anki_yasak: bool = False              # yalnız testler: gerçek anki.py hiç çağrılmaz
     claude: str | None = None
-    claude_yeniden_ara: bool = True       # model_gerekli: açılıştan sonra kurulan claude aranır (testler kapatır)
+    codex: str | None = None
+    claude_yeniden_ara: bool = True       # model_gerekli: açılıştan sonra kurulan claude/codex aranır (testler kapatır)
+    motor_ortam: str | None = None        # OKUR_MOTOR (claude | codex); otomatik ya da boşsa None
+    motor_ayar: str | None = None         # öğrencinin `motor` ayarı (claude | codex); otomatikse None
     sahte: Path | None = None             # OKUR_MODEL_SAHTE senaryo klasörü
     sahte_gecikme: float = 0.3
     arac_cache_destek: bool = True        # araçlar OKUR_CACHE'i dinliyor mu (açılışta yoklanır)
@@ -64,7 +93,16 @@ class Ayar:
 
     @property
     def model_var(self) -> bool:
-        return bool(self.sahte or self.claude)
+        return bool(self.sahte or self.claude or self.codex)
+
+    def motor_secimi(self) -> tuple:
+        return motor_sec(self.motor_ortam, self.motor_ayar, bool(self.claude), bool(self.codex))
+
+    def secili_motor(self) -> str | None:
+        return self.motor_secimi()[0]
+
+    def motor_yolu(self, motor: str | None) -> str | None:
+        return {"claude": self.claude, "codex": self.codex}.get(motor)
 
 
 AYAR = Ayar()
@@ -143,8 +181,12 @@ def kur(ortam: dict | None = None, port: int = VARSAYILAN_PORT, anki_yok: bool =
         a.sahte = sahte_yolu(sahte)
         if not a.sahte.is_dir():
             raise OrtamHatasi(f"OKUR_MODEL_SAHTE senaryo klasörü yok: {a.sahte}")
-    cl = (env.get("OKUR_CLAUDE") or "").strip()
-    a.claude = (shutil.which(cl) or (cl if Path(cl).is_file() else None)) if cl else shutil.which("claude")
+    a.claude = program_bul(env, "OKUR_CLAUDE", "claude")
+    a.codex = program_bul(env, "OKUR_CODEX", "codex")
+    mo = (env.get("OKUR_MOTOR") or "").strip()
+    if mo and mo not in MOTOR_SECENEKLERI:
+        raise OrtamHatasi("OKUR_MOTOR yalnız 'otomatik', 'claude' ya da 'codex' olabilir")
+    a.motor_ortam = mo if mo in MOTORLAR else None
     if yokla:
         a.arac_cache_destek = arac_cache_yokla(a)
     return a

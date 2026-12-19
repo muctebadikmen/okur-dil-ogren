@@ -7,7 +7,8 @@ Sahte model (ücretsiz, hızlı):  OKUR_MODEL_SAHTE=kabul ... python3 ui/sunucu.
 Kapatma: Ctrl+C (ya da süreci durdur).
 
 Bütün durum değişiklikleri araçlarla (tools/kayit.py, olc.py, anki.py; subprocess). Dil üretimi
-`claude -p` ile, araçsız ve katı JSON (ui/arka/model.py). Sunucu sayı hesaplamaz. Tasarım ve uç
+yapay zeka motoruyla (`claude -p` ya da `codex exec`), araçsız ve katı JSON (ui/arka/model.py). Motor: OKUR_MOTOR
+(otomatik | claude | codex) > Ayarlar'daki `motor` > otomatik (claude varsa claude, yoksa codex); yollar OKUR_CLAUDE, OKUR_CODEX. Sunucu sayı hesaplamaz. Tasarım ve uç
 sözleşmesi: docs/arayuz-plani.md §2, §4.
 
 Güvenlik: yalnız 127.0.0.1'e bağlanır; Host başlığı 127.0.0.1:<port> ya da localhost:<port> olmalı;
@@ -231,10 +232,16 @@ def main():
     etiket = []
     if ayar.deneme:
         etiket.append(f"deneme verisi: {yol.goreli(ayar.veri)} · deste kökü {ayar.deste_kok} · önbellek {yol.goreli(ayar.arac_cache)}")
+    girdi.motor_ayari_tazele()
+    motor = ayar.secili_motor()
     if ayar.sahte:
         etiket.append(f"sahte model: {yol.goreli(ayar.sahte)}")
-    elif not ayar.claude:
-        etiket.append("claude bulunamadı: model gerektiren adımlar kapalı")
+    elif motor is None:
+        etiket.append("yapay zeka aracı bulunamadı (claude ya da codex): model gerektiren adımlar kapalı")
+    elif not ayar.motor_yolu(motor):
+        etiket.append(f"{yol.MOTOR_AD[motor]} seçili ama bulunamadı: model gerektiren adımlar kapalı")
+    else:
+        etiket.append(f"yapay zeka motoru: {yol.MOTOR_AD[motor]}")
     if ayar.anki_yok:
         etiket.append("Anki kullanılmıyor (--anki-yok)")
     if ayar.deneme and not ayar.arac_cache_destek:

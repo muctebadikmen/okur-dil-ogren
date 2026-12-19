@@ -10,7 +10,7 @@ from . import arac, girdi, isler, yol
 from .arac import ApiHatasi
 
 AYAR_ANAHTARLARI = {"ilgi_alanlari", "hedef_birincil", "hedef_ikincil", "tempo", "aktif_dil", "zorluk", "uzunluk", "ses_acik", "anki_otomatik",
-                  "ses", "ses_hizi", "haftalik_hedef_gun", "yeni_kelime_sayisi", "yeni_kelime_kaynagi"}
+                  "ses", "ses_hizi", "haftalik_hedef_gun", "yeni_kelime_sayisi", "yeni_kelime_kaynagi", "motor"}
 DIL_AYARLARI = {"zorluk", "uzunluk", "ses_acik", "ses", "ses_hizi", "yeni_kelime_sayisi", "yeni_kelime_kaynagi"}
 HIZ_RE = re.compile(r"^[+-]\d{1,2}%$")
 HEDEFLER = {"gunluk_konusma", "seyahat", "is", "akademik", "dizi_film", "kitap", "genel"}
@@ -28,11 +28,19 @@ def _anki(q) -> bool:
 
 # ---------- GET ----------
 
+def model_durumu(a) -> dict:
+    """Bağlamdaki model bilgisi: seçili motor (OKUR_MOTOR > `motor` ayarı > otomatik), öğrencinin ayarı, kurulu olanlar."""
+    return {"var": a.model_var, "sahte": bool(a.sahte), "motor": a.secili_motor(), "motor_ayar": a.motor_ayar or "otomatik",
+            "motorlar": {"claude": bool(a.claude), "codex": bool(a.codex)}}
+
+
 def baglam(q):
     a = yol.AYAR
     diller = {k: list(v) for k, v in yol.sabitler()["DILLER"].items()}
-    return {"deneme": a.deneme, "deste_kok": a.deste_kok, "veri": yol.goreli(a.veri), "profil": girdi.profil(),
-            "diller": diller, "model": {"var": a.model_var, "sahte": bool(a.sahte)},
+    p = girdi.profil()
+    girdi.motor_ayari_tazele(p)
+    return {"deneme": a.deneme, "deste_kok": a.deste_kok, "veri": yol.goreli(a.veri), "profil": p,
+            "diller": diller, "model": model_durumu(a),
             "aktif_isler": [i.id for i in isler.calistirici().aktifler()], "mod": a.mod, "anki_yok": a.anki_yok}
 
 
@@ -150,12 +158,18 @@ def profil_ayar(g):
                 "uzunluk": girdi.UZUNLUKLAR}.get(anahtar)
         if anahtar == "aktif_dil":
             deger = girdi.dil({"dil": deger})
+        elif anahtar == "motor":
+            if deger not in yol.MOTOR_SECENEKLERI:
+                girdi.gecersiz(f"'deger' şunlardan biri olmalı: {', '.join(yol.MOTOR_SECENEKLERI)}")
         elif deger not in kume:
             girdi.gecersiz(f"'deger' şunlardan biri olmalı: {', '.join(sorted(kume))}")
     args = ["ayarla", "--anahtar", anahtar, f"--deger={deger}"]
     if d:
         args += ["--dil", d]
-    return arac.json_al("kayit.py", *args, yazar=True)
+    p = arac.json_al("kayit.py", *args, yazar=True)
+    if anahtar == "motor":
+        girdi.motor_ayari_tazele(p)
+    return p
 
 
 def seviye(g):

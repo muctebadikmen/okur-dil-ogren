@@ -64,7 +64,8 @@ def dil_ekle(dil):
 YENI_KELIME_VARSAYILAN = 3  # dil-ekle varsayılanı; okuyanlar .get("yeni_kelime_sayisi", 3) ile aynı
 
 GLOBAL_AYAR = {"aktif_dil", "tempo", "haftalik_hedef_gun", "ilgi_alanlari", "hedef_birincil", "hedef_ikincil",
-               "aciklama_dili", "anki_otomatik"}
+               "aciklama_dili", "anki_otomatik", "motor"}
+MOTOR_SECENEKLERI = ("otomatik", "claude", "codex")  # yapay zeka motoru; yoksa otomatik (ui/arka/yol.py ile aynı)
 DIL_AYAR = {"zorluk": set(ortak.ZORLUK), "uzunluk": set(ortak.UZUNLUK_DK), "deste": None,
             "asama": {"baslangic", "okur"}, "ses": None, "ses_hizi": None, "ses_acik": {"evet", "hayir"},
             "yeni_kelime_sayisi": {str(n) for n in range(0, 9)}, "yeni_kelime_kaynagi": {"havuz", "yapay"}}
@@ -106,6 +107,10 @@ def ayarla(anahtar, deger, dil=None):
             if deger not in ("evet", "hayir"):
                 ortak.hata("anki_otomatik değerleri: evet, hayir")
             p[anahtar] = deger == "evet"
+        elif anahtar == "motor":
+            if deger not in MOTOR_SECENEKLERI:
+                ortak.hata(f"motor değerleri: {', '.join(MOTOR_SECENEKLERI)}")
+            p[anahtar] = deger
         elif anahtar == "aktif_dil":
             if deger not in p["diller"]:
                 ortak.hata(f"'{deger}' profilde yok; önce dil-ekle")

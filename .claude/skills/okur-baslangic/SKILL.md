@@ -69,6 +69,7 @@ Tek komut: `python3 tools/kayit.py ayarla --anahtar <anahtar> --deger <değer> [
 | `hedef_birincil`, `hedef_ikincil` | hedef adı (ikincil en çok 2, virgüllü) | |
 | `aciklama_dili` | dil | |
 | `anki_otomatik` | `evet`, `hayir` | `evet`: "Öğrenmeye başla" sonrası kartlar kendiliğinden Anki'ye gider |
+| `motor` | `otomatik`, `claude`, `codex` | Uygulamanın dil motoru olan yapay zeka aracı; `otomatik`: Claude Code varsa o, yoksa Codex. `OKUR_MOTOR` ortam değişkeni bunun üstündedir |
 | `zorluk` | `rahat`, `orta`, `destekli`, `zorlayici` | `--dil` gerekir |
 | `uzunluk` | `kisa`, `orta`, `uzun` | `--dil` gerekir |
 | `yeni_kelime_sayisi` | `0`-`8` | hikâye başına yeni kelime; varsayılan 3; `--dil` gerekir |

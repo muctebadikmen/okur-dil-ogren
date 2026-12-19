@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import threading
 import time
 from pathlib import Path
@@ -101,14 +100,40 @@ def hikaye_dosyasi(d: str, hid: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def motor_ayari_tazele(p: dict | None = None):
+    """Öğrencinin `motor` ayarını profilden AYAR'a alır (ayar sohbetten de değişebilir). Okunamazsa otomatik."""
+    if p is None:
+        try:
+            p = profil()
+        except Exception:  # noqa: BLE001  profil okunamazsa otomatik seçim
+            p = {}
+    m = (p or {}).get("motor")
+    yol.AYAR.motor_ayar = m if m in yol.MOTORLAR else None
+
+
 def model_gerekli():
-    if not yol.AYAR.model_var:
-        # claude açılıştan sonra kurulmuş olabilir: bir kez daha ara (H02).
-        if not yol.AYAR.claude and yol.AYAR.claude_yeniden_ara:
-            yol.AYAR.claude = shutil.which(os.environ.get("OKUR_CLAUDE") or "claude")
-        if not yol.AYAR.model_var:
-            raise ApiHatasi(503, "model_yok", "claude bulunamadı; bu adım model gerektiriyor. "
-                            "Kurduysan uygulamayı yeniden başlat ya da OKUR_CLAUDE ile yolunu ver.")
+    """Model gerektiren adımdan önce: seçili motor (OKUR_MOTOR > `motor` ayarı > otomatik) bu bilgisayarda var mı?"""
+    if yol.AYAR.sahte:
+        return
+    motor_ayari_tazele()
+    a = yol.AYAR
+    if a.claude_yeniden_ara:
+        # claude ya da codex açılıştan sonra kurulmuş olabilir: bir kez daha ara (H02).
+        if not a.claude:
+            a.claude = yol.program_bul(os.environ, "OKUR_CLAUDE", "claude")
+        if not a.codex:
+            a.codex = yol.program_bul(os.environ, "OKUR_CODEX", "codex")
+    motor = a.secili_motor()
+    if motor and a.motor_yolu(motor):
+        return
+    if motor is None:
+        mesaj = ("Bu adım için bir yapay zeka aracı gerekli: Claude Code (`claude`) ya da Codex (`codex`); bu bilgisayarda "
+                 "bulunamadı. Kurduysan uygulamayı yeniden başlat ya da yolunu OKUR_CLAUDE / OKUR_CODEX ile ver.")
+    else:
+        ad = yol.MOTOR_AD[motor]
+        mesaj = (f"{ad} seçili ama bu bilgisayarda bulunamadı (`{motor}`). Kurduysan uygulamayı yeniden başlat, "
+                 f"yolunu OKUR_{motor.upper()} ile ver ya da Ayarlar'da yapay zeka motorunu değiştir.")
+    raise ApiHatasi(503, "model_yok", mesaj)
 
 
 def anki_gerekli():

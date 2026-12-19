@@ -1,16 +1,20 @@
-# okur-claude: Claude Code ile dil öğrenme
+# okur-claude: yapay zeka ile dil öğrenme
 
-Bu klasör mobil uygulama değil, yerel çalışan bir Claude Code projesidir. "Okur" dil öğrenme
+Bu klasör mobil uygulama değil, yerel çalışan bir yapay zeka projesidir. Bu dosyanın adı tarihseldir: Claude Code onu
+`CLAUDE.md` olarak, Codex ve başka araçlar `AGENTS.md` üzerinden okur; talimatlar hepsi için aynıdır, bu yüzden "sen"
+okuyan yapay zeka aracıdır. "Okur" dil öğrenme
 uygulamasının temel mantığını (mentalitesini) alır: sayıları ve durumu Python araçları (`tools/`) tutar,
-dil işini Claude yapar. İki giriş yolu var: **etkileşimli yerel uygulama** (`okur-arayuz`, birincil)
+dil işini yapay zeka yapar. İki giriş yolu var: **etkileşimli yerel uygulama** (`okur-arayuz`, birincil)
 ve **sohbet** (bu klasördeki skill'ler, ikincil). İkisi aynı araçları ve kayıtları kullanır.
 
 **Dil:** Öğrenciyle Türkçe konuş. Teknik terimler İngilizce kalabilir. Uzun tire (em dash) kullanma.
 
 **İlk adım:** Bu klasörü ilk kez açan öğrenci "kurulumu yap" der: `okur-kurulum` skill'i her şeyi kontrol eder ve öğrenciye sorarak tamamlar. Mac ve Windows ikisi de desteklenir.
 
-**Gerekenler ve belgeler:** Claude Code ve ücretli bir Claude aboneliği (uygulama dil işini `claude -p` ile yapar, ücretsiz
-değildir; `ANTHROPIC_API_KEY` tanımlıysa API hesabından faturalanır), Python 3.9+, kartlar için Anki + AnkiConnect (kod
+**Gerekenler ve belgeler:** sohbet yolu talimat dosyalarını okuyan her yapay zeka kodlama aracıyla çalışır. Uygulamanın dil
+motoru yalnız iki aracı destekler: Claude Code (`claude`) ve Codex (`codex`); birinin kurulu, girişli ve ücretli planlı
+olması gerekir (Claude Pro ya da üstü; Codex'i içeren ChatGPT planı), ücretsiz değildir. Claude Code'da `ANTHROPIC_API_KEY`
+tanımlıysa API hesabından faturalanır. Python 3.9+, kartlar için Anki + AnkiConnect (kod
 2055492159, Anki açıkken 127.0.0.1:8765), isteğe bağlı `edge-tts`. Öğrencinin sorularını önce şu dosyalardan cevapla, uydurma:
 `BASLA.md` (kurulum, açma/kapatma, kayıtlar, yedek, güncelleme, sıfırlama, sorun giderme, lisans),
 `docs/anki-kurulumu-ogrenci.md` (Anki ve AnkiConnect kurulumu, Okur'un Anki'de oluşturdukları, Anki sorunları), `README.md`
@@ -20,15 +24,15 @@ değildir; `ANTHROPIC_API_KEY` tanımlıysa API hesabından faturalanır), Pytho
 
 - Kelime öğrenme ve ezberleme.
 - Gramer: sabit kural listesi; kural ya Öğrenilmedi ya Öğrendim (kısa test ya da "biliyorum"). Hikâye isteğinde isteğe bağlı kural seçilir.
-- Hikaye/metin oluşturma ve okuma: Claude Code içinde yapılır.
+- Hikaye/metin oluşturma ve okuma: yapay zeka aracının içinde (sohbet) ya da uygulamada yapılır.
 - Kelimeleri destelere ekleme ve tekrar: baştan sona Anki ile (flash kartlar Anki'de durur).
 - Etkileşimli uygulama (`ui/`): projenin kalıcı ve eksiksiz parçasıdır; yeni bir öğrenci hazır bulur, arayüz için
   hiçbir şey kurulmaz ya da yazılmaz. Dil, metin ve öğrenmeyle ilgili her şey uygulamanın içinden (Ayarlar ve
   ekranlar) değişir. Ekranlar: seviye ölçümü, hikâye isteği, okuma (dokunarak bakış, sözlük, cümle yardımı), bitiş,
   gramer, kelimeler ("Anki'de" ve "Anki'ye gönderilmedi" etiketleri, "Gönderilmeyenleri Anki'ye gönder"), Anki, "Sor" asistanı (her ekranda), ilerleme, hikâye
   arşivi, kelime listesi içe aktarma, bildiklerini sınama (yoklama), kendi metnim ve hazırlık, temel kelimeler,
-  sohbet ve rol oyunu, Ayarlar (otomatik Anki gönderimi, ses, haftalık hedef). Sunucu araçları çağırır, `claude -p`
-  dil motorudur (yazar sonnet, kontrolcü sonnet; sözlük, düzeltme ve kelime önerisi haiku). Ekranlar ve uçlar: `docs/arayuz-plani.md`.
+  sohbet ve rol oyunu, Ayarlar (otomatik Anki gönderimi, ses, haftalık hedef). Sunucu araçları çağırır, seçili araç
+  (`claude -p` ya da `codex exec`) dil motorudur (Claude Code'da yazar sonnet, kontrolcü sonnet; sözlük, düzeltme ve kelime önerisi haiku). Ekranlar ve uçlar: `docs/arayuz-plani.md`.
 
 Döngü: seviye ölç → bildiği kelimeler + kuyruktaki hedef kelimelerle hikâye yaz → kod kapsamayı ölçer,
 ayrı kontrolcü denetler → öğrenci okur, bilmediklerini söyler → bitiş listesinde kelimeleri kendisi seçer ve Kaydet der (Anki kartı,
@@ -71,7 +75,7 @@ beklenen sinyaldir) `okur-kurulum` öner; varsa `python3 tools/kayit.py ozet --a
 
 - **Okumak SRS'i ilerletmez.** Okumak, bakmak, bitirmek, sohbet, alıştırma hiçbir kartı cevaplamaz;
   tekrar yalnız Anki'de yapılır. Aralıklı tekrar ve kelime zamanlaması yalnız Anki'nin işidir; uygulama hiçbir şeyi zamanlamaz.
-- **Kontrolcü yazardan ayrı bir bağlamdır:** sohbette Agent alt ajanı, uygulamada ayrı `claude -p` süreci. İkinci model kontrolü yalnız modelin serbest ürettiği öğretici içerikte: hikâye, seviye testi kelime bankası, "Bildiklerimi sına" soruları (gramer testi, sözlük, sohbet, asistan ve cümle yardımında yok).
+- **Kontrolcü yazardan ayrı bir bağlamdır:** sohbette ayrı bir alt ajan (aracın destekliyorsa; yoksa temiz bağlamlı ayrı bir çağrı), uygulamada ayrı bir model süreci. İkinci model kontrolü yalnız modelin serbest ürettiği öğretici içerikte: hikâye, seviye testi kelime bankası, "Bildiklerimi sına" soruları (gramer testi, sözlük, sohbet, asistan ve cümle yardımında yok).
 - **Kod ölçer, model yazar.** Kapsama, kelime sayısı, hedef kullanımı, tahmin, seviye ve ilerleme
   sayıları yalnız `tools/` çıktısından gelir. Kendi tahminini sayı gibi söyleme. Model yalnız dil
   verisi verir (lemma eşlemesi, frekans bandı), onları da kontrolcü denetler.
@@ -106,7 +110,7 @@ beklenen sinyaldir) `okur-kurulum` öner; varsa `python3 tools/kayit.py ozet --a
   Menü ya da ekran değişikliğini öğrenci isterse Claude yapabilir: önce ilgili testleri okur ve çalıştırır, değişiklikten
   sonra yeniden çalıştırır, `veri/`'ye elle dokunmaz. Model ve Anki'siz deneme: `http://127.0.0.1:8771/?mock=1` (deneme modunda sunucu), testler
   `python3 -m unittest discover ui/test` ve `python3 tools/test_araclar.py` (bu test dosyaları pakette yoksa atla).
-- Uygulamanın `claude -p` çağrıları araçsızdır (`--tools ""`) ve dosya yazmaz; uygulama açıkken sohbetten
+- Uygulamanın model çağrıları araçsızdır ve dosya yazmaz; uygulama açıkken sohbetten
   kayıt yazmak serbesttir.
 - Deste ve tekrar işi için kendi sistemini yazma, Anki kullan.
 - Yazılım kurmak, AnkiWeb'e senkronlamak, bir şeyi yayınlamak gibi dışarıya etki eden adımlar için

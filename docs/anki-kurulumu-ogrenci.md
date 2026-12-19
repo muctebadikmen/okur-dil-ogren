@@ -2,7 +2,7 @@
 
 Okur kelimeleri senin için kart yapar. Kartların tekrarını Anki yapar: hangi kartı ne zaman göreceğini o ayarlar.
 Okur'un Anki ile konuşması için **AnkiConnect** adlı bir eklenti gerekir. Anki ve AnkiConnect'i sen kurarsın;
-Claude Code'da "kurulumu yap" dersen hangi adımda olduğunu kontrol eder ve sana yol gösterir.
+yapay zeka aracında "kurulumu yap" dersen hangi adımda olduğunu kontrol eder ve sana yol gösterir.
 
 ## 1. Anki'yi kur
 

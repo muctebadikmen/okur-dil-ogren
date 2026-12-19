@@ -4,8 +4,10 @@
 
 <h1 align="center">Okur: Dil Öğrenmenin En Kolay Yolu</h1>
 
-Okur, bilgisayarında çalışan bir dil öğrenme uygulamasıdır. Claude Code ile çalışır: kurulumu, kullanımı ve soruların
-cevabı bu klasördeki talimatlardadır, Claude Code onları okuyup sana yol gösterir.
+Okur, bilgisayarında çalışan bir dil öğrenme uygulamasıdır. Yapay zeka ile çalışır: kurulumu, kullanımı ve soruların
+cevabı bu klasördeki talimatlardadır, yapay zeka aracın onları okuyup sana yol gösterir. Talimatları okuyan her yapay zeka
+kodlama aracıyla sohbet yoluyla kullanılabilir (Claude Code `CLAUDE.md`, Codex ve birçok araç `AGENTS.md` okur). Uygulamanın
+dil motoru ise iki araçtan birini kullanır: Claude Code ya da Codex.
 
 ## Ne yapar
 
@@ -21,8 +23,10 @@ cevabı bu klasördeki talimatlardadır, Claude Code onları okuyup sana yol gö
 
 ## Gerekenler
 
-- **Claude Code ve ücretli bir Claude aboneliği (Pro ya da üstü).** Okur'un dil işi (hikâye, sözlük, sohbet) Claude Code'un
-  `claude` komutuyla yapılır ve aboneliğinin kullanım limitinden harcar.
+- **Bir yapay zeka aracı: Claude Code ya da Codex, kurulu ve girişli, ücretli planlı.** Claude Code için Claude Pro ya da
+  üstü; Codex için Codex'i içeren bir ChatGPT planı. Okur'un dil işi (hikâye, sözlük, sohbet) seçtiğin aracın komutuyla
+  (`claude` ya da `codex`) yapılır ve planının kullanım limitinden harcar. Başka araçlar uygulamanın dil motoru olarak
+  desteklenmez.
 - **Python 3.9 ya da yenisi.** Okur Python'un standart kütüphanesiyle çalışır.
 - **Anki ve AnkiConnect eklentisi** (kod `2055492159`) kelime kartları için. Anki olmadan da başlanabilir; kelimeler bekler,
   Anki kurulunca gönderilir.
@@ -34,10 +38,10 @@ cevabı bu klasördeki talimatlardadır, Claude Code onları okuyup sana yol gö
 ```
 git clone https://github.com/muctebadikmen/okur-dil-ogren.git
 cd okur-dil-ogren
-claude
+claude        # ya da: codex
 ```
 
-Claude Code açılınca şunu yaz: **`kurulumu yap`**. Bilgisayarını kontrol eder, eksikleri sana sorarak tamamlar (sormadan
+Yapay zeka aracın açılınca şunu yaz: **`kurulumu yap`**. Bilgisayarını kontrol eder, eksikleri sana sorarak tamamlar (sormadan
 hiçbir şey kurmaz), dilini ve seviyeni ayarlar, uygulamayı açar: http://127.0.0.1:8770
 
 Ayrıntılı rehber: [BASLA.md](BASLA.md). Anki kurulumu: [docs/anki-kurulumu-ogrenci.md](docs/anki-kurulumu-ogrenci.md).
@@ -45,13 +49,13 @@ Ayrıntılı rehber: [BASLA.md](BASLA.md). Anki kurulumu: [docs/anki-kurulumu-og
 ## Nasıl çalışır
 
 - **Kod ölçer:** seviye, kapsama, kelime sayıları ve ilerleme `tools/` altındaki Python araçlarından gelir.
-- **Model yazar:** hikâyeyi, sözlüğü ve sohbeti Claude yazar; hikâyeyi ayrı bir Claude çağrısı denetler.
+- **Model yazar:** hikâyeyi, sözlüğü ve sohbeti yapay zeka modeli yazar; hikâyeyi ayrı bir model çağrısı denetler.
 - **Anki tekrar ettirir:** kartlar, tekrar takvimi ve geçmişi yalnız Anki'dedir. Okur kart silmez, AnkiWeb ile senkronlamaz.
 - **Verin yerelde kalır:** kayıtların bu klasördeki `veri/` içindedir ve depoya girmez (`git pull` onlara dokunmaz).
 
 ## Gizlilik
 
-Okur hiçbir sunucuya veri yüklemez. Dışarı giden yalnız model istekleridir; bunlar senin Claude hesabın üzerinden Claude Code ile
+Okur hiçbir sunucuya veri yüklemez. Dışarı giden yalnız model istekleridir; bunlar senin kendi hesabın üzerinden, seçtiğin araçla (Claude Code ya da Codex)
 yapılır. Sesli kart açıksa kelime ve cümle sesi `edge-tts` ses servisinden alınır.
 
 ## Lisans

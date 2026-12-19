@@ -243,7 +243,7 @@ async function kurulum(kok, ctx, dil) {
       bilirYer,
       hata,
       h("div", { sinif: "dugme-satir" }, baslaDugme),
-      modelVar ? null : h("p", { sinif: "sohbet-ipucu" }, "Sohbet için bu bilgisayarda ", h("code", null, "claude"), " komutu gerekli; şu an bulunamadı."));
+      modelVar ? null : h("p", { sinif: "sohbet-ipucu" }, "Sohbet için yapay zeka aracı (Claude Code ya da Codex) gerekli; şu an bulunamadı."));
     kisiCiz();
   }
 

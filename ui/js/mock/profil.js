@@ -14,7 +14,7 @@ export const POST = {
   },
   "/api/profil/ayar": ({ g, q, dil }) => {
     const IZIN = ["ilgi_alanlari", "hedef_birincil", "hedef_ikincil", "tempo", "aktif_dil", "zorluk", "uzunluk", "ses_acik",
-      "anki_otomatik", "ses", "ses_hizi", "haftalik_hedef_gun", "yeni_kelime_sayisi", "yeni_kelime_kaynagi"];
+      "anki_otomatik", "ses", "ses_hizi", "haftalik_hedef_gun", "yeni_kelime_sayisi", "yeni_kelime_kaynagi", "motor"];
     const DIL_ANAHTAR = ["zorluk", "uzunluk", "ses_acik", "ses", "ses_hizi", "yeni_kelime_sayisi", "yeni_kelime_kaynagi"];
     const TEMPO_GUN = { hafif: 3, dengeli: 4, yogun: 5 };
     const gecersiz = (m) => { throw new Hata(400, "gecersiz", m); };
@@ -34,6 +34,8 @@ export const POST = {
       if (!Number.isInteger(g.deger) || g.deger < 0 || g.deger > 8) gecersiz("Yeni kelime sayısı 0 ile 8 arasında olmalı.");
     } else if (g.anahtar === "yeni_kelime_kaynagi") {
       if (!["havuz", "yapay"].includes(g.deger)) gecersiz("Kaynak havuz ya da yapay olmalı.");
+    } else if (g.anahtar === "motor") {
+      if (!["otomatik", "claude", "codex"].includes(g.deger)) gecersiz("Motor otomatik, claude ya da codex olmalı.");
     } else if (g.anahtar === "tempo" && !TEMPO_GUN[g.deger]) gecersiz("Geçersiz tempo.");
     else if (g.anahtar === "aktif_dil" && !p.diller[g.deger]) gecersiz("Bu dil profilde yok.");
     if (g.anahtar === "hedef_birincil") p.hedef.birincil = g.deger;

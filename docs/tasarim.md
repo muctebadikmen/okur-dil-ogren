@@ -2,13 +2,13 @@
 
 Tarih: 2026-11-15 · Yazan: aşama 2 (tasarım ve talimat) · Kaynak: `docs/okur-mantigi.md` (Okur mantığı), `docs/anki-kurulumu.md` (Anki durumu).
 
-Bu proje bir uygulama değildir. Ürün; `CLAUDE.md`, `.claude/skills/` altındaki akış talimatları, `tools/` altındaki üç küçük Python aracı ve `veri/` altındaki kayıtlardır. Öğrenci bu klasörde Claude Code açıp Türkçe sade bir cümle yazar; `CLAUDE.md` cümleyi bir akışa (skill) yönlendirir.
+Bu proje bir uygulama değildir. Ürün; `CLAUDE.md`, `.claude/skills/` altındaki akış talimatları, `tools/` altındaki üç küçük Python aracı ve `veri/` altındaki kayıtlardır. Öğrenci bu klasörde bir yapay zeka aracı (Claude Code, Codex ya da benzeri) açıp Türkçe sade bir cümle yazar; `CLAUDE.md` cümleyi bir akışa (skill) yönlendirir.
 
 ## 1. Kim ne yapar
 
 | Rol | Kim | Ne yapar | Ne yapmaz |
 |---|---|---|---|
-| Yazar ve öğretmen | Ana Claude Code oturumu | Hikâye yazar, anlam ve açıklama verir, soru sorar, sohbet eder | Kapsama, kelime sayısı, seviye hesaplamaz; kayıt dosyalarını elle düzenlemez |
+| Yazar ve öğretmen | Ana yapay zeka oturumu | Hikâye yazar, anlam ve açıklama verir, soru sorar, sohbet eder | Kapsama, kelime sayısı, seviye hesaplamaz; kayıt dosyalarını elle düzenlemez |
 | Kontrolcü | Alt ajan (Agent aracı, `model: sonnet`, temiz bağlam) | Okur AG-02'nin 6 kontrolü + etiket kontrolü, kanıt alıntısıyla | Kapsamayı yargılamaz, puan vermez |
 | Ölçer | `tools/olc.py` | Belirteç sayar, kapsamayı, hedef kullanımını, cümle uzunluğunu ölçer, kabul/revize kararı verir; merdiven testini hesaplar | Metin yazmaz |
 | Kayıt | `tools/kayit.py` | Proje dosyalarına yazan tek kapı; durumları, tahmini, ilerlemeyi kayıtlardan hesaplar | Sayı saklamaz |
@@ -39,7 +39,7 @@ Durum: K = kuruldu · S = sadeleştirilerek kuruldu · E = ertelendi.
 | 3.15 | Alıştırmalar | S | Kendini dene, "Bu metnin kelimelerini çalış", abartma yoklaması. Hepsi isteğe bağlı, durum değiştirmez (yoklama hariç, o da yalnız iddiayı) | `okur-okuma`, `okur-tekrar` |
 | 3.16 | Gramer | K | Sabit kural listesi `tools/gramer/<dil>.json` (AI kural icat etmez; açıklama ve sorular veriden, model yok). Her kural iki durumlu: Öğrenilmedi / Öğrendim. Öğrendim = kısa testi geçmek ya da "Bunu zaten biliyorum"; geçilemeyen test hiçbir şey yazmaz; "Geri al" tek satır. Zamanlama, farklı gün, hatırlatma yok; okumak, sohbet ve seviye testi durumu değiştirmez. Sıradaki kural = çalışma seviyesindeki ilk öğrenilmemiş kural (yoksa üst seviyelerdeki ilk), her kural her zaman açılır. Yalnız Gramer sayfasında ve hikâye isteğinde (en çok 1 kural, yazara ipucu) görünür. Kayıt: `veri/<dil>/gramer.jsonl`, yalnız `tools/gramer.py` yazar. Şimdilik yalnız İngilizce | `okur-gramer`, `tools/gramer.py` |
 | 3.17 | İlerleme | K | Bu hafta, aktif gün, Ritim (seri değil), seviye tahmini, okuma geçmişi, "Nasıl hesaplanıyor?". Hız tahmini ve anılar yok | `okur-ilerleme`, `kayit.py ozet` |
-| 3.18 | Sohbet ve Okur'a sor | S | Kişilerle yazışma, yeni kelime temposu, tek düzeltme. Hafıza yok. Okur'a sor = Claude Code'un kendisi; "Ne yapayım?" kodda | `okur-sohbet`, `okur-ilerleme` |
+| 3.18 | Sohbet ve Okur'a sor | S | Kişilerle yazışma, yeni kelime temposu, tek düzeltme. Hafıza yok. Okur'a sor = yapay zeka aracının kendisi; "Ne yapayım?" kodda | `okur-sohbet`, `okur-ilerleme` |
 | 3.19 | Alfabe modülü | E | Büyük içerik; şu an EN + KO, Hangul modülü sonraki iş | - |
 | 3.20 | Hazırlık, kendi metni, liste içe aktarma | S | Kendi metni (yapıştır, parçala, ölç) ve liste içe aktarma kuruldu. Hazırlık = örnek metnin bilinmeyenlerini `hazirlik` öncelikli kuyruğa almak | `okur-metin`, `okur-kelime` |
 | 3.21 | Dışa aktarma ve yedek | S | Veri zaten açık JSON/JSONL; kartlar Anki'nin kendi dışa aktarımıyla | §4 |

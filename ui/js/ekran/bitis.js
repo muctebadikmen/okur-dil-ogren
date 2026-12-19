@@ -311,7 +311,7 @@ export default async function bitis(kok, ctx) {
         }
         const anlam = anlamMetni(s);
         if (anlam) { giris.value = anlam; x.anlam = anlam; x.dokunuldu = true; not.textContent = "Önerilen anlam; istersen düzelt."; bulDugme.hidden = true; guncelle(); }
-        else { not.textContent = r.model_yok ? "Sözlük için bu bilgisayarda claude komutu gerekli; anlamı kendin yazabilirsin." : "Anlam bulunamadı; kendin yazabilirsin."; bulDugme.disabled = false; giris.focus(); }
+        else { not.textContent = r.model_yok ? "Sözlük için yapay zeka aracı (Claude Code ya da Codex) gerekli; anlamı kendin yazabilirsin." : "Anlam bulunamadı; kendin yazabilirsin."; bulDugme.disabled = false; giris.focus(); }
       } catch (e) { not.textContent = `${ogrenciHataMetni(e)} Anlamı kendin yazabilirsin.`; bulDugme.disabled = false; }
     }
 

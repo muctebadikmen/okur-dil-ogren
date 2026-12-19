@@ -229,7 +229,7 @@ export default async function metin(kok, ctx) {
         if (!ctx.aktif()) return;
         if (mesgulMu(e)) {
           hata.replaceChildren(`${mesgulBildirimi(e.ayrinti)} `, h("a", { href: isAdresi(e.ayrinti) }, "Sürene bak"), ".");
-        } else hata.textContent = e.kod === "model_yok" ? "Bu adım için bu bilgisayarda claude komutu gerekli; şu an bulunamadı." : e.message;
+        } else hata.textContent = e.kod === "model_yok" ? "Bu adım için yapay zeka aracı (Claude Code ya da Codex) gerekli; şu an bulunamadı." : e.message;
         hazirDugme();
       }
     } });
@@ -263,7 +263,7 @@ export default async function metin(kok, ctx) {
         await isi(r.is_id, geri);
       } catch (e) {
         if (!ctx.aktif()) return;
-        hata.textContent = e.kod === "model_yok" ? "Bu adım için bu bilgisayarda claude komutu gerekli; şu an bulunamadı." : e.message;
+        hata.textContent = e.kod === "model_yok" ? "Bu adım için yapay zeka aracı (Claude Code ya da Codex) gerekli; şu an bulunamadı." : e.message;
         hazirDugme();
       }
     } });

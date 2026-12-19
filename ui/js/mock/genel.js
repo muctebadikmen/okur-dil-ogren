@@ -67,7 +67,7 @@ export function ozet(anki) {
 
 export const ADIMLAR = {};
 export const GET = {
-  "/api/baglam": ({ g, q, dil }) => [200, { deneme: false, deste_kok: "Okur", veri: "veri", profil: kopya(S.profil), diller: DILLER, model: { var: true, sahte: true }, aktif_isler: aktifIsler(), mod: "gercek", anki_yok: false }],
+  "/api/baglam": ({ g, q, dil }) => [200, { deneme: false, deste_kok: "Okur", veri: "veri", profil: kopya(S.profil), diller: DILLER, model: { var: true, sahte: true, motor: ["claude", "codex"].includes(S.profil.motor) ? S.profil.motor : "claude", motor_ayar: S.profil.motor || "otomatik", motorlar: { claude: true, codex: true } }, aktif_isler: aktifIsler(), mod: "gercek", anki_yok: false }],
   "/api/ozet": ({ g, q, dil }) => {
     if (HATA === "ozet" && !S.sayac.ozet) { S.sayac.ozet = 1; throw new Hata(500, "arac", "Özet şu an okunamadı."); }
     return [200, ozet(q.get("anki") === "1")];

@@ -100,7 +100,7 @@ export const yukleniyor = (m) => (m ? h("div", null, iskelet(3, m), h("p", { sin
 
 // Model yoksa ya da girişsiz ise aynı isteği yinelemek işe yaramaz: "Tekrar dene" gösterilmez.
 const TEKRARSIZ_KODLAR = ["model_giris", "model_yok"];
-const MODEL_YOK_METNI = "Bu adım için bu bilgisayarda `claude` komutu gerekli; bulunamadı. Kurduysan uygulamayı yeniden başlat ya da OKUR_CLAUDE ile yolunu ver.";
+const MODEL_YOK_METNI = "Bu adım için bir yapay zeka aracı gerekli: Claude Code (`claude`) ya da Codex (`codex`); bu bilgisayarda bulunamadı. Kurduysan uygulamayı yeniden başlat ya da yolunu OKUR_CLAUDE / OKUR_CODEX ile ver.";
 
 // Öğrenciye gösterilecek hata metni: sunucunun mesajı aynen; model bulunamadıysa ne yapacağı açıkça söylenir.
 export function ogrenciHataMetni(e) {

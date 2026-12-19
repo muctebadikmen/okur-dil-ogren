@@ -52,7 +52,7 @@ export function ogrenciAdimlari(adimlar) {
 // Hata metni: sunucunun öğrenciye dönük metni aynen; yalnız model bulunamadıysa neden açıkça söylenir.
 export function hataMetni(is) {
   const hata = is && is.hata;
-  if (hata && hata.kod === "model_yok") return "Hikâye için bu bilgisayarda `claude` komutu gerekli; şu an bulunamadı. Kurduysan uygulamayı yeniden başlat ya da OKUR_CLAUDE ile yolunu ver.";
+  if (hata && hata.kod === "model_yok") return "Hikâye için bir yapay zeka aracı gerekli: Claude Code (`claude`) ya da Codex (`codex`); şu an bulunamadı. Kurduysan uygulamayı yeniden başlat ya da Ayarlar'da yapay zeka motorunu değiştir.";
   if (hata && hata.mesaj) return ogrenciHataMetni({ kod: hata.kod, message: hata.mesaj });
   return GENEL_HATA;
 }

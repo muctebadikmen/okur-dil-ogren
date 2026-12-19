@@ -2,6 +2,8 @@
 
 Tarih: 2026-11-21 · Durum: uygulandı (v1 + UI v2, son bölüm §14 ve §3.14) · Kaynaklar: `CLAUDE.md`, `.claude/skills/okur-*/SKILL.md`, `tools/*.py`, `docs/tasarim.md`, `docs/okur-mantigi.md`, mevcut `ui/`.
 
+Not: bu plan uygulamanın ilk tasarımıdır ve motoru `claude -p` olarak anlatır; motor artık Claude Code ya da Codex olabilir (`claude -p` ya da `codex exec`), ayrıntı `CLAUDE.md`.
+
 Amaç: bütün öğrenme döngüsünü (seviye ölç, hikâye üret, oku, kelime kaydet, Anki'ye gönder, ilerlemeyi gör) sohbet yazmadan, tarayıcıda dokunarak/tıklayarak yürütmek. Motor değişmez: sayılar ve kayıtlar `tools/` araçlarından, dil üretimi `claude -p` ile gelir. Arayüz projenin kalıcı ve eksiksiz parçasıdır; yeni bir öğrenci hazır bulur, dil, metin ve öğrenmeyle ilgili her şey uygulamanın içinden (Ayarlar ve ekranlar) değişir. Sohbet yolu (skill'ler) aynen çalışmaya devam eder; ikisi aynı araçları ve aynı `veri/` kayıtlarını kullanır.
 
 ## 0. Özet

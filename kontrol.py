@@ -6,7 +6,9 @@
   python3 kontrol.py --anki-yok   Anki bağlantısını denemez (ağsız)
 
 Yalnız okur: model çağırmaz, hiçbir şey kurmaz, hiçbir şey yazmaz. Anahtar gibi gizli değerleri asla yazdırmaz,
-yalnız tanımlı mı değil mi söyler. Çıkış 0: Okur çalışabilir. Çıkış 1: Python, claude ya da zaman dilimi eksik.
+yalnız tanımlı mı değil mi söyler; Codex giriş dosyasının yalnız var olup olmadığına bakar, içini okumaz.
+Çıkış 0: Okur çalışabilir. Çıkış 1: Python, seçili yapay zeka aracı (Claude Code ya da Codex) ya da zaman dilimi eksik.
+Yapay zeka motoru: OKUR_MOTOR > profildeki `motor` ayarı > otomatik (claude varsa claude, yoksa codex).
 Yalnız Python standart kütüphanesi (macOS ve Windows).
 """
 from __future__ import annotations
@@ -26,6 +28,7 @@ KOK = Path(__file__).resolve().parent
 VARSAYILAN_PORT = 8770
 ANKI_URL = "http://127.0.0.1:8765"
 ANKI_DURUMLARI = ("acik", "eklenti_yok", "kapali", "anahtar_gerekli", "atlandi")
+MOTORLAR = ("claude", "codex")  # ui/arka/yol.py ile aynı kural
 
 
 def python_durumu() -> dict:
@@ -42,9 +45,17 @@ def zoneinfo_var() -> bool:
         return False
 
 
+def program_bul(env, degisken: str, varsayilan: str):
+    """OKUR_CLAUDE / OKUR_CODEX (ad ya da dosya yolu) ya da PATH'te varsayılan ad."""
+    ad = (env.get(degisken) or "").strip()
+    yol_ = env.get("PATH")
+    if ad:
+        return shutil.which(ad, path=yol_) or (ad if Path(ad).is_file() else None)
+    return shutil.which(varsayilan, path=yol_)
+
+
 def claude_durumu(env) -> dict:
-    ad = (env.get("OKUR_CLAUDE") or "").strip()
-    yol = (shutil.which(ad) or (ad if ad and Path(ad).is_file() else None)) if ad else shutil.which("claude")
+    yol = program_bul(env, "OKUR_CLAUDE", "claude")
     safe = False
     if yol:
         try:
@@ -53,6 +64,50 @@ def claude_durumu(env) -> dict:
         except Exception:
             safe = False
     return {"yol": yol, "safe_mode": safe}
+
+
+def codex_durumu(env) -> dict:
+    """Codex: yol, `codex --version` satırı (çalışmazsa None), giriş var mı (auth.json yalnız var mı diye bakılır)."""
+    yol = program_bul(env, "OKUR_CODEX", "codex")
+    surum = None
+    if yol:
+        try:
+            r = subprocess.run([yol, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
+            if r.returncode == 0:
+                surum = ((r.stdout or "").strip().splitlines() or [""])[0].strip()
+        except Exception:
+            surum = None
+    ev = (env.get("CODEX_HOME") or "").strip() or str(Path(env.get("HOME") or Path.home()) / ".codex")
+    giris = (Path(ev) / "auth.json").exists() or bool((env.get("CODEX_API_KEY") or "").strip())
+    return {"yol": yol, "surum": surum, "giris_var": giris}
+
+
+def motor_sec(ortam_motor, ayar_motor, claude_var: bool, codex_var: bool) -> tuple:
+    if ortam_motor in MOTORLAR:
+        return ortam_motor, "ortam"
+    if ayar_motor in MOTORLAR:
+        return ayar_motor, "ayar"
+    if claude_var:
+        return "claude", "otomatik"
+    if codex_var:
+        return "codex", "otomatik"
+    return None, "otomatik"
+
+
+def motor_ayari(veri: Path) -> str:
+    try:
+        m = json.loads((Path(veri) / "profil.json").read_text(encoding="utf-8")).get("motor")
+    except Exception:
+        m = None
+    return m if m in MOTORLAR else "otomatik"
+
+
+def motor_durumu(env, veri: Path, claude: dict, codex: dict) -> dict:
+    ayar = motor_ayari(veri)
+    secilen, kaynak = motor_sec((env.get("OKUR_MOTOR") or "").strip(), ayar, bool(claude["yol"]), bool(codex["yol"]))
+    hazir = bool((secilen == "claude" and claude["yol"] and claude["safe_mode"])
+                 or (secilen == "codex" and codex["yol"] and codex["surum"] is not None))
+    return {"ayar": ayar, "secilen": secilen, "kaynak": kaynak, "hazir": hazir}
 
 
 def edge_tts_var() -> bool:
@@ -124,10 +179,13 @@ def denetle(anki_yok: bool = False, port: int = VARSAYILAN_PORT, env=None, veri:
     env = os.environ if env is None else env
     if veri is None:
         veri = Path(env.get("OKUR_VERI") or KOK / "veri")
+    claude, codex = claude_durumu(env), codex_durumu(env)
     return {
         "python": python_durumu(),
         "zoneinfo": zoneinfo_var(),
-        "claude": claude_durumu(env),
+        "claude": claude,
+        "codex": codex,
+        "motor": motor_durumu(env, Path(veri), claude, codex),
         "api_anahtari_tanimli": bool((env.get("ANTHROPIC_API_KEY") or "").strip()),
         "edge_tts": edge_tts_var(),
         "anki": "atlandi" if anki_yok else anki_durumu(),
@@ -145,13 +203,7 @@ def satirlar(d: dict) -> list:
              ("X", f"Python {py['surum']} çok eski. Python 3.9 ya da yenisini kur: python.org/downloads"))
     L.append(("OK", "Zaman dilimi verisi var") if d["zoneinfo"] else
              ("X", "Zaman dilimi verisi yok. Windows'ta terminale şunu yaz: python -m pip install tzdata"))
-    c = d["claude"]
-    if not c["yol"]:
-        L.append(("X", "Claude Code bulunamadı. claude.com/code adresinden kur, terminalde `claude` yazıp giriş yap, sonra bunu yeniden çalıştır."))
-    elif not c["safe_mode"]:
-        L.append(("X", "Claude Code eski. Güncelle: terminalde `claude update` yaz."))
-    else:
-        L.append(("OK", "Claude Code kurulu (giriş yaptığından emin ol: terminalde `claude` yaz)"))
+    L.append(motor_satiri(d))
     if d["api_anahtari_tanimli"]:
         L.append(("!", "ANTHROPIC_API_KEY tanımlı. Kullanımın abonelikten değil API hesabından faturalanır. İstemiyorsan terminalde tanımını kaldır."))
     else:
@@ -175,8 +227,31 @@ def satirlar(d: dict) -> list:
     return L
 
 
+def motor_satiri(d: dict) -> tuple:
+    """Yapay zeka motoru için tek satır: seçilen motorun durumu."""
+    m, c, x = d["motor"], d["claude"], d["codex"]
+    degis = " Başka bir araç kullanmak için: python3 tools/kayit.py ayarla --anahtar motor --deger <claude|codex|otomatik>"
+    if m["secilen"] is None:
+        return ("X", "Yapay zeka aracı bulunamadı. Claude Code (claude.com/code) ya da Codex (developers.openai.com/codex) kur, "
+                     "terminalde giriş yap (`claude` ya da `codex login`), sonra bunu yeniden çalıştır.")
+    if m["secilen"] == "claude":
+        if not c["yol"]:
+            return ("X", "Claude Code seçili ama bulunamadı. claude.com/code adresinden kur, terminalde `claude` yazıp giriş yap." + degis)
+        if not c["safe_mode"]:
+            return ("X", "Claude Code eski. Güncelle: terminalde `claude update` yaz." + (degis if x["yol"] else ""))
+        ek = " Codex de kurulu: Ayarlar'da yapay zeka motorundan seçebilirsin." if x["yol"] and m["kaynak"] == "otomatik" else ""
+        return ("OK", "Claude Code kurulu (giriş yaptığından emin ol: terminalde `claude` yaz)" + ek)
+    if not x["yol"]:
+        return ("X", "Codex seçili ama bulunamadı. developers.openai.com/codex adresinden kur, terminalde `codex login` yaz." + degis)
+    if x["surum"] is None:
+        return ("X", "Codex çalışmadı (`codex --version` hata verdi). Codex'i yeniden kur ya da güncelle." + (degis if c["yol"] else ""))
+    if not x["giris_var"]:
+        return ("!", "Codex kurulu ama giriş yapılmamış görünüyor: terminalde `codex login` yaz, sonra bunu yeniden çalıştır.")
+    return ("OK", f"Codex kurulu ({x['surum']}); yapay zeka motoru: Codex")
+
+
 def tamam_mi(d: dict) -> bool:
-    return bool(d["python"]["tamam"] and d["zoneinfo"] and d["claude"]["yol"] and d["claude"]["safe_mode"])
+    return bool(d["python"]["tamam"] and d["zoneinfo"] and d["motor"]["hazir"])
 
 
 def main(argv=None) -> int:
