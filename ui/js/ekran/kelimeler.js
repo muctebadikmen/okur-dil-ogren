@@ -3,7 +3,7 @@
 import { h, temizle } from "../dom.js";
 import { al } from "../api.js";
 import { durum } from "../durum.js";
-import { DURUM_AD, DURUM_SIRA, ASAMA_AD, sayi } from "../bicim.js";
+import { DURUM_AD, DURUM_SIRA, ASAMA_AD, sayi, tarih } from "../bicim.js";
 import { dugme, secimGrubu, iskelet, hataKutusu, bosDurum, panel, sayfaBasligi } from "../bilesen/ui.js";
 import { ikon } from "../bilesen/ikon.js";
 import { ekranBayragi } from "../mock/bayrak.js";
@@ -23,6 +23,14 @@ const kaydedilmemis = (d) => !d.durum && d.bakis > 0;
 const sira = (d) => { const i = DURUM_SIRA.indexOf(durumAnahtar(d)); return i < 0 ? 100 : i; };
 
 let satirNo = 0;
+
+// Anki okunmadığında not (ANKI-ONCE): araç kartlı kelimelerin durumunu son Anki okumasının anlık görüntüsünden verdiyse
+// (`anki_anlik.t`) bunu tarihiyle söyler; görüntü yoksa ve Anki'ye ulaşılamadıysa aşamalar görünmez. Anki okunduysa not yok.
+export function anlikNotu(ankiDurum, anlik) {
+  if (ankiDurum === "tamam") return null;
+  if (anlik && anlik.t) return `${ankiDurum === "erisilemedi" ? "Anki'ye ulaşılamadı; k" : "K"}art aşamaları son Anki okumasından (${tarih(anlik.t)}).`;
+  return ankiDurum === "erisilemedi" ? "Anki'ye ulaşılamadı; kart aşamaları görünmüyor." : null;
+}
 
 // Giriş denetimi sunucudakiyle aynı kural (ortak.KELIME_RE tam eşleşme, en çok 4 boşluklu parça).
 const KELIME_PARCA = /^[\p{L}\p{M}]+(?:['’\-][\p{L}\p{M}]+)*$/u;
@@ -51,7 +59,7 @@ export default async function kelimeler(kok, ctx) {
   if (suz && !DURUM_SIRA.includes(suz)) suz = "";
   let sekme = ctx.sorgu.get("sekme") === "kuyruk" ? "kuyruk" : "tumu";
   let ara = "", sayfa = 1;
-  let veri = null, ankiDurum = "kullanilmadi", kuyruk = null, kuyrukHata = null;
+  let veri = null, ankiDurum = "kullanilmadi", anlik = null, kuyruk = null, kuyrukHata = null;
   let istekNo = 0;
   const kayit = new Map();   // lemma -> {kok, guncelle, ac}
   const acik = new Set();    // açık satırlar yenilemede açık kalır
@@ -98,6 +106,7 @@ export default async function kelimeler(kok, ctx) {
       if (!ctx.aktif() || no !== istekNo) return;
       veri = v.kelimeler || {};
       ankiDurum = v.anki;
+      anlik = v.anki_anlik || null;
     } catch {
       if (!ctx.aktif() || no !== istekNo) return;
       ankiDurum = "erisilemedi";
@@ -107,7 +116,8 @@ export default async function kelimeler(kok, ctx) {
   }
 
   function ankiUyariCiz() {
-    temizle(ankiUyari, ankiDurum === "erisilemedi" ? panel("uyari", "Anki'ye ulaşılamadı; kart aşamaları görünmüyor.") : null);
+    const n = anlikNotu(ankiDurum, anlik);
+    temizle(ankiUyari, !n ? null : ankiDurum === "erisilemedi" ? panel("uyari", n) : h("p", { sinif: "soluk kucuk" }, n));
   }
 
   async function kuyrukYukle() {

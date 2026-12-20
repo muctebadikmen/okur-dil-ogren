@@ -12,9 +12,12 @@ import { ikon } from "../bilesen/ikon.js";
 const EN_COK_KART = 3;
 
 // "1 gün okuma ya da tekrar · hedef 4": sayılar araç alanlarından. Anki okunmadıysa (aktif_gun_anki_dahil: false)
-// yalnız tekrar yapılan günler sayılamadı; bunu söyler. bekleniyor: Anki'li yanıt gelmeden ilk çizim (ek yok).
-export const haftaMetni = (hf, bekleniyor = false) => `${sayi(hf.aktif_gun)} gün okuma ya da tekrar · hedef ${sayi(hf.hedef_gun)}`
-  + (hf.aktif_gun_anki_dahil === false && !bekleniyor ? " · Anki tekrarı bilinmiyor" : "");
+// yalnız tekrar yapılan günler sayılamadı; bunu söyler. bekleniyor: Anki'li yanıt gelmeden ilk çizim; gün sayısı Anki
+// tekrarını içermiyorsa Anki'li yanıtta değişebilir, o yüzden sayı yazılmaz (ANKI-ONCE).
+export const haftaMetni = (hf, bekleniyor = false) => (hf.aktif_gun_anki_dahil === false && bekleniyor
+  ? `Alınıyor… · hedef ${sayi(hf.hedef_gun)}`
+  : `${sayi(hf.aktif_gun)} gün okuma ya da tekrar · hedef ${sayi(hf.hedef_gun)}`
+    + (hf.aktif_gun_anki_dahil === false ? " · Anki tekrarı bilinmiyor" : ""));
 
 // Sunucu Anki'siz oturumdaysa (--anki-yok) "Anki'ye gönder" önerisi gösterilmez: düğmesi yalnız hata paneline gider.
 // Araç öneriyi tutar (sohbet yolunda --anki-yok "şimdi sorma" demektir); ayıklama yalnız bu oturum içindir.
@@ -59,7 +62,8 @@ function gramerSatirCiz(yer, r) {
 }
 
 export function haftaOzeti(hf, bekleniyor = false) {
-  return [haftaMetni(hf, bekleniyor), hf.hedef_gun > 0
+  const sayiYok = bekleniyor && hf.aktif_gun_anki_dahil === false;
+  return [haftaMetni(hf, bekleniyor), hf.hedef_gun > 0 && !sayiYok
     ? h("progress", { sinif: "hafta-cizgi", max: hf.hedef_gun, value: hf.aktif_gun, "aria-hidden": "true" })
     : null];
 }
@@ -89,8 +93,10 @@ export default async function bugun(kok, ctx) {
     al("/api/gramer", { dil: durum.dil }).then((r) => { if (ctx.aktif()) gramerSatirCiz(gramerYer, r); }).catch(() => { /* satır isteğe bağlı: hata olursa görünmez */ });
     let anahtar = siradakiAnahtar(gorunurOneriler(ilk), EN_COK_KART);
     const ankiYer = h("span");
-    const haftaYer = h("span", null, haftaOzeti(ilk.bu_hafta, true));
-    temizle(ankiYer, ankiMetni(ilk.anki || {}, true));
+    // Anki'siz oturumda (--anki-yok) ikinci yanıt da Anki'siz: beklenecek bir şey yok, ilk çizim son hâldir.
+    const ankiBekleniyor = !(durum.baglam && durum.baglam.anki_yok);
+    const haftaYer = h("span", null, haftaOzeti(ilk.bu_hafta, ankiBekleniyor));
+    temizle(ankiYer, ankiMetni(ilk.anki || {}, ankiBekleniyor));
     temizle(kok,
       sayfaBasligi("Bugün", { alt: `${dilAd(durum.dil)} · ${tarih(ilk.gun)}` }),
       kartlar,

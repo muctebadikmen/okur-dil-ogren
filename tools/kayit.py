@@ -700,6 +700,19 @@ def ozet_metni(o):
     return "\n".join(s)
 
 
+def _anlik_uygula(dur):
+    """`durumlar` komutu (ANKI-ONCE): Anki okunmadıysa kartlı kelimenin görünen durumu son başarılı Anki okumasının
+    anlık görüntüsündeki aşamadan gelir (kapsama, plan ve tahminle aynı eşleme: ortak.kapsama_durumu). Uygulandıysa
+    {t, kelime} döner (görüntünün zamanı, durumu görüntüden gelen kelime sayısı); yoksa None, durumlar değişmez."""
+    n, t = 0, None
+    for d in dur.values():
+        if d and d.get("anki_anlik") and d.get("durum") == "yeni":
+            d["durum"] = ortak.kapsama_durumu(d)
+            n += 1
+            t = t or d["anki_anlik"].get("t")
+    return {"t": t, "kelime": n} if n else None
+
+
 # ---------- komut satırı ----------
 
 def _main():
@@ -801,6 +814,7 @@ def _main():
     elif k == "durumlar":
         ortak.dil_profili(a.dil)
         dur, adurum = ortak.durumlar(a.dil, not a.anki_yok)
+        anlik = _anlik_uygula(dur)
         anki_bek = ortak.anki_bekleyen_sayisi(dur)
         if a.lemma:
             dur = {ortak.norm(a.lemma): dur.get(ortak.norm(a.lemma))}
@@ -809,7 +823,7 @@ def _main():
         elif a.durum:
             dur = {L: d for L, d in dur.items() if d and (d["durum"] == a.durum or
                                                            (a.durum == "bakildi" and d["bakis"] and not d["durum"]))}
-        ortak.yazdir({"anki": adurum, "kelimeler": dur,
+        ortak.yazdir({"anki": adurum, "kelimeler": dur, **({"anki_anlik": anlik} if anlik else {}),
                       **({"anki_bekleyen": anki_bek} if a.durum == "karta_bekliyor" else {})})
     elif k == "yoklama-adaylari":
         ortak.yazdir(yoklama_adaylari(a.dil, a.en_cok))

@@ -32,7 +32,7 @@ Sonra tek satır onay: "Deftere eklendi: run (Öğrenmeye başla) · Geri al".
 
 ## 3. Görüntüleme
 - "Öğreneceklerim" → `python3 tools/kayit.py kuyruk --dil <dil>`: sırayla kelime + anlam; `simdilik_bekleyenler` (bandı şu an çok uzak, bant yükselince açılır) ayrı satırda.
-- "Kelimelerim" / "x'in durumu" → `python3 tools/kayit.py durumlar --dil <dil> [--lemma x] [--durum ogreneceklerde]`. Durum adlarını şöyle göster: yeni → Yeni · ogreniyor → Öğreniyor · tanidik → Tanıdık · kalici → Kalıcı · zayiflayan → Zayıflayan · biliyorsun → Biliyorsun · ogreneceklerde → Öğreneceklerde · karta_bekliyor → Yeni (Anki'ye gönderilmedi) · askida → Askıda. Anki kapalıysa aşamalar görünmez, bunu söyle.
+- "Kelimelerim" / "x'in durumu" → `python3 tools/kayit.py durumlar --dil <dil> [--lemma x] [--durum ogreneceklerde]`. Durum adlarını şöyle göster: yeni → Yeni · ogreniyor → Öğreniyor · tanidik → Tanıdık · kalici → Kalıcı · zayiflayan → Zayıflayan · biliyorsun → Biliyorsun · ogreneceklerde → Öğreneceklerde · karta_bekliyor → Yeni (Anki'ye gönderilmedi) · askida → Askıda. Anki kapalıysa aşamalar son Anki okumasından gelir: yanıtta `anki_anlik` varsa tarihini söyle ("son Anki okumasına göre"); yoksa aşamalar görünmez, bunu söyle.
 
 - "Gönderilmeyenleri Anki'ye gönder" → `okur-anki` akışı: `python3 tools/anki.py gonder --dil <dil>` (Anki'ye gönderilmemiş "Öğrenmeye başla" kelimelerini kart yapar; kelime kaydı değişmez).
 
